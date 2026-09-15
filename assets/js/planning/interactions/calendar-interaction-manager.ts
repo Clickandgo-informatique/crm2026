@@ -1,28 +1,36 @@
 import { ModalManager } from "../../services/modal-manager";
 
 export class CalendarInteractionManager {
-    // Inputs formulaire
+    // Gestionnaire responsable de l'ouverture et de la fermeture des modales.
+    private modalManager: ModalManager;
+
+    // Références aux champs du formulaire de l'événement actuellement ouvert.
     private startAtInput: HTMLInputElement | null = null;
     private endAtInput: HTMLInputElement | null = null;
     private checkAllDay: HTMLInputElement | null = null;
 
-    // Heures conservées lorsque "Toute la journée" est activé
+    // Heures conservées lorsque le mode "Toute la journée" est activé.
     private savedStartTime: string | null = null;
     private savedEndTime: string | null = null;
 
+    constructor() {
+        this.modalManager = new ModalManager();
+    }
+
+    /**
+     * Initialise les interactions du calendrier.
+     */
     public initialize(container: HTMLElement): void {
-        console.log("Interaction manager initialized");
-
-        container.addEventListener("click", (event) => {
-            console.log("Container click", event.target);
-        });
-
         container.addEventListener("click", this.onClick.bind(this));
     }
 
+    /**
+     * Détermine l'élément du calendrier sur lequel l'utilisateur a cliqué.
+     */
     private onClick(event: MouseEvent): void {
         const target = event.target as HTMLElement;
 
+        // Clic sur un créneau vide du calendrier.
         const slot = target.closest<HTMLElement>(".calendar-slot");
 
         if (slot) {
@@ -30,6 +38,7 @@ export class CalendarInteractionManager {
             return;
         }
 
+        // Clic sur un événement existant.
         const calendarEvent = target.closest<HTMLElement>(".calendar-event");
 
         if (calendarEvent) {
@@ -37,6 +46,9 @@ export class CalendarInteractionManager {
         }
     }
 
+    /**
+     * Ouvre le formulaire de création d'un événement.
+     */
     private async onSlotClick(slot: HTMLElement): Promise<void> {
         const date = slot.dataset.date;
         const time = slot.dataset.time;
@@ -49,76 +61,102 @@ export class CalendarInteractionManager {
             return;
         }
 
-        const response = await fetch("/calendar/event/new");
+        try {
+            // Récupère la modale rendue par Symfony/Twig.
+            const response = await fetch("/calendar/event/new");
 
-        if (!response.ok) {
-            throw new Error("Impossible de charger le formulaire événement");
-        }
+            if (!response.ok) {
+                throw new Error(
+                    "Impossible de charger le formulaire événement",
+                );
+            }
 
-        const html = await response.text();
+            const html = await response.text();
 
-        ModalManager.open(html);
+            // Le HTML reçu contient maintenant directement la structure
+            // complète de la modale générée par Twig.
+            const modal = this.modalManager.open(html);
 
-        // Récupération des champs du formulaire
-        this.startAtInput = this.getInput(
-            "#calendar_event_startAt",
-            "Date de début",
-        );
+            if (!modal) {
+                console.error("Contenu de la modale introuvable.");
+                return;
+            }
 
-        this.endAtInput = this.getInput("#calendar_event_endAt", "Date de fin");
+            // Configure la soumission du formulaire.
+            this.bindFormSubmit(modal);
 
-        this.checkAllDay = this.getInput(
-            "#calendar_event_allDay",
-            "Toute la journée",
-        );
+            // Récupère les champs directement dans la modale.
+            this.startAtInput = this.getInput(
+                modal,
+                "#calendar_event_startAt",
+                "Date de début",
+            );
 
-        // Réinitialisation des heures mémorisées
-        this.savedStartTime = null;
-        this.savedEndTime = null;
+            this.endAtInput = this.getInput(
+                modal,
+                "#calendar_event_endAt",
+                "Date de fin",
+            );
 
-        // Listener sur "Toute la journée"
-        if (this.checkAllDay) {
-            this.checkAllDay.addEventListener(
-                "change",
-                this.onAllDayClick.bind(this),
+            this.checkAllDay = this.getInput(
+                modal,
+                "#calendar_event_allDay",
+                "Toute la journée",
+            );
+
+            // Réinitialise les heures sauvegardées pour cette nouvelle modale.
+            this.savedStartTime = null;
+            this.savedEndTime = null;
+
+            // Écoute le changement de la case "Toute la journée".
+            if (this.checkAllDay) {
+                this.checkAllDay.addEventListener(
+                    "change",
+                    this.onAllDayClick.bind(this),
+                );
+            }
+
+            // Définit la date et l'heure de début à partir du créneau
+            // sélectionné dans le calendrier.
+            const startAt = `${date}T${time}`;
+
+            if (this.startAtInput) {
+                this.startAtInput.value = startAt;
+            }
+
+            // Par défaut, la durée de l'événement est d'une heure.
+            if (this.endAtInput) {
+                const startDate = new Date(`${date}T${time}`);
+
+                startDate.setHours(startDate.getHours() + 1);
+
+                this.endAtInput.value = this.formatDateTimeLocal(startDate);
+            }
+
+            // Conserve l'heure de début pour pouvoir la restaurer
+            // lorsque le mode "Toute la journée" sera désactivé.
+            this.savedStartTime = time;
+
+            if (this.endAtInput) {
+                this.savedEndTime = this.endAtInput.value.substring(11, 16);
+            }
+        } catch (error) {
+            console.error(
+                "Erreur lors du chargement du formulaire événement :",
+                error,
             );
         }
-
-        // Remplissage de la date de début
-        const startAt = `${date}T${time}`;
-
-        console.log("Slot sélectionné :", startAt);
-
-        if (this.startAtInput) {
-            this.startAtInput.value = startAt;
-        }
-
-        // Remplissage de la date de fin
-        if (this.endAtInput) {
-            const startDate = new Date(`${date}T${time}`);
-
-            startDate.setHours(startDate.getHours() + 1);
-
-            this.endAtInput.value = this.formatDateTimeLocal(startDate);
-        }
-
-        // Mémorisation des heures
-        this.savedStartTime = time;
-
-        if (this.endAtInput) {
-            this.savedEndTime = this.endAtInput.value.substring(11, 16);
-        }
-
-        console.log("Date de début :", this.startAtInput?.value);
-        console.log("Date de fin :", this.endAtInput?.value);
     }
 
+    /**
+     * Gère le clic sur un événement déjà présent dans le calendrier.
+     */
     private onEventClick(event: HTMLElement): void {
         console.log("Event", event.dataset.id);
     }
 
     /**
-     * Gestion de la checkbox "Toute la journée".
+     * Gère le changement d'état de la case "Toute la journée".
      */
     private onAllDayClick(): void {
         if (!this.checkAllDay) {
@@ -151,13 +189,16 @@ export class CalendarInteractionManager {
 
     /**
      * Active le mode "Toute la journée".
+     *
+     * L'événement commence à 00:00 et se termine le lendemain à 00:00.
+     * Les heures précédentes sont sauvegardées afin de pouvoir les restaurer.
      */
     private enableAllDayMode(): void {
         if (!this.startAtInput || !this.endAtInput) {
             return;
         }
 
-        // Sauvegarde des heures actuelles
+        // Sauvegarde les heures actuelles.
         this.savedStartTime = this.startAtInput.value.substring(11, 16);
         this.savedEndTime = this.endAtInput.value.substring(11, 16);
 
@@ -168,23 +209,21 @@ export class CalendarInteractionManager {
             return;
         }
 
-        // Une journée entière commence à 00:00
+        // Début de la journée à 00:00.
         this.startAtInput.value = `${startDate}T00:00`;
 
-        // La fin correspond au début du jour suivant
+        // Fin de la journée : minuit du jour suivant.
         const endDate = new Date(`${startDate}T00:00`);
 
         endDate.setDate(endDate.getDate() + 1);
 
         this.endAtInput.value = this.formatDateTimeLocal(endDate);
-
-        console.log("Mode toute la journée activé");
-        console.log("Date de début :", this.startAtInput.value);
-        console.log("Date de fin :", this.endAtInput.value);
     }
 
     /**
      * Désactive le mode "Toute la journée".
+     *
+     * Les heures précédemment sauvegardées sont restaurées.
      */
     private disableAllDayMode(): void {
         if (!this.startAtInput || !this.endAtInput) {
@@ -198,28 +237,27 @@ export class CalendarInteractionManager {
             return;
         }
 
-        // Si aucune heure n'a été sauvegardée,
-        // on utilise une valeur par défaut.
+        // Utilise les heures sauvegardées.
+        // Les valeurs par défaut servent uniquement de sécurité.
         const startTime = this.savedStartTime ?? "09:00";
         const endTime = this.savedEndTime ?? "10:00";
 
-        // Restauration de la date et de l'heure de début
         this.startAtInput.value = `${startDate}T${startTime}`;
-
-        // Restauration de la date et de l'heure de fin
         this.endAtInput.value = `${startDate}T${endTime}`;
-
-        console.log("Mode toute la journée désactivé");
-        console.log("Date de début :", this.startAtInput.value);
-        console.log("Date de fin :", this.endAtInput.value);
     }
 
     /**
-     * Récupère un champ input et affiche une erreur
-     * explicite s'il n'existe pas dans le DOM.
+     * Recherche un champ dans la modale actuellement ouverte.
+     *
+     * On limite volontairement la recherche à la modale plutôt qu'au
+     * document entier afin d'éviter les sélections globales.
      */
-    private getInput(selector: string, label: string): HTMLInputElement | null {
-        const input = document.querySelector<HTMLInputElement>(selector);
+    private getInput(
+        modal: HTMLElement,
+        selector: string,
+        label: string,
+    ): HTMLInputElement | null {
+        const input = modal.querySelector<HTMLInputElement>(selector);
 
         if (!input) {
             console.error(`Champ "${label}" introuvable : ${selector}`);
@@ -229,11 +267,7 @@ export class CalendarInteractionManager {
     }
 
     /**
-     * Convertit une Date en valeur compatible
-     * avec un input datetime-local.
-     *
-     * Exemple :
-     * 2026-08-25T14:30
+     * Convertit un objet Date au format attendu par un input datetime-local.
      */
     private formatDateTimeLocal(date: Date): string {
         const year = date.getFullYear();
@@ -243,5 +277,53 @@ export class CalendarInteractionManager {
         const minutes = String(date.getMinutes()).padStart(2, "0");
 
         return `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    /**
+     * Configure la soumission AJAX du formulaire contenu dans la modale.
+     */
+    private bindFormSubmit(modal: HTMLElement): void {
+        const form = modal.querySelector<HTMLFormElement>("form");
+
+        if (!form) {
+            console.error("Formulaire introuvable dans la modale.");
+            return;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method || "POST",
+                    body: formData,
+                });
+
+                const responseText = await response.text();
+
+                if (!response.ok) {
+                    console.error(
+                        "Erreur lors de l'enregistrement de l'événement.",
+                        response.status,
+                        responseText,
+                    );
+                    return;
+                }
+                console.log("Form action :", form.action);
+                console.log("Form method :", form.method);
+                // Ferme la modale après l'enregistrement.
+                this.modalManager.close();
+
+                // Affichage du nouvel événement dans le planning
+                document.dispatchEvent(new CustomEvent("calendarEventCreated"));
+
+                // Le calendrier devra être rafraîchi ici lorsque
+                // la logique de rechargement des événements sera mise en place.
+            } catch (error) {
+                console.error("Erreur lors de l'envoi du formulaire :", error);
+            }
+        });
     }
 }

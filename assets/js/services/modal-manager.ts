@@ -1,64 +1,84 @@
 export class ModalManager {
-    public static open(content: string, title: string = "Fenêtre"): void {
-        let modal = document.querySelector("#app-modal");
+    // Conteneur permanent dans lequel le HTML de la modale est injecté.
+    private container: HTMLElement;
 
-        if (!modal) {
-            modal = document.createElement("div");
-            modal.id = "app-modal";
-            modal.className = "app-modal";
+    constructor() {
+        // Création du conteneur une seule fois lors de l'instanciation
+        // du gestionnaire.
+        this.container = document.createElement("div");
+        this.container.className = "modal-container";
 
-            document.body.appendChild(modal);
-        }
+        document.body.appendChild(this.container);
+    }
 
-        modal.innerHTML = `
-    <div class="modal-overlay">
-        <div
-            class="modal-content"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-        >
-            <header class="modal-header">
-                <h2 class="modal-title" id="modal-title">
-                    ${title}
-                </h2>
+    /**
+     * Ouvre une modale à partir du HTML fourni par le serveur.
+     *
+     * Le ModalManager ne construit pas le HTML de la modale.
+     * Celui-ci est généré côté Symfony/Twig.
+     *
+     * @param content HTML complet de la modale
+     * @returns Le contenu de la modale ou null si celui-ci est introuvable
+     */
+    public open(content: string): HTMLElement | null {
+        // Injecte le HTML généré par Twig dans le conteneur.
+        this.container.innerHTML = content;
 
-                <button
-                    class="modal-close"
-                    type="button"
-                    aria-label="Fermer"
-                >
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </header>
+        // Configure les interactions de fermeture.
+        this.bindEvents();
 
-            <div class="modal-body">
-                ${content}
-            </div>
-        </div>
-    </div>
-`;
+        // Retourne le contenu de la modale afin que le code appelant
+        // puisse accéder au formulaire et à ses champs.
+        return this.container.querySelector<HTMLElement>(".modal-content");
+    }
 
-        modal.classList.add("is-open");
+    /**
+     * Ferme la modale actuellement affichée.
+     */
+    public close(): void {
+        document.removeEventListener("keydown", this.onKeyDown);
+        this.container.innerHTML = "";
+    }
 
-        modal.querySelector(".modal-close")?.addEventListener("click", () => {
+    /**
+     * Configure les événements liés à la fermeture de la modale.
+     *
+     * La fermeture peut être déclenchée :
+     * - par le bouton de fermeture ;
+     * - en cliquant sur l'overlay, en dehors du contenu.
+     */
+    private bindEvents(): void {
+        const closeButton =
+            this.container.querySelector<HTMLElement>("[data-modal-close]");
+
+        const overlay = this.container.querySelector<HTMLElement>(
+            "[data-modal-overlay]",
+        );
+
+        // Fermeture via le bouton "Fermer".
+        closeButton?.addEventListener("click", () => {
             this.close();
         });
 
-        modal
-            .querySelector(".modal-overlay")
-            ?.addEventListener("click", (event) => {
-                if (event.target === event.currentTarget) {
-                    this.close();
-                }
-            });
+        // Fermeture en cliquant sur l'overlay.
+        //
+        // On vérifie que la cible du clic est bien l'overlay lui-même
+        // afin d'éviter de fermer la modale lorsqu'on clique à l'intérieur
+        // de .modal-content.
+        overlay?.addEventListener("click", (event) => {
+            if (event.target === overlay) {
+                this.close();
+            }
+        });
+        // Fermeture avec la touche Escape.
+        document.addEventListener("keydown", this.onKeyDown);
     }
-
-    public static close(): void {
-        const modal = document.querySelector("#app-modal");
-
-        if (modal) {
-            modal.classList.remove("is-open");
+    /**
+     * Gère les touches du clavier lorsque la modale est ouverte.
+     */
+    private onKeyDown = (event: KeyboardEvent): void => {
+        if (event.key === "Escape") {
+            this.close();
         }
-    }
+    };
 }

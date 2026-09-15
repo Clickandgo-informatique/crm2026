@@ -31,7 +31,7 @@ export class PlanningEngine {
         if (viewport) {
             this.interactionManager.initialize(viewport);
         }
-        
+
         this.bindEvents();
         await this.loadCurrentView();
         this.tasks.initialize();
@@ -66,6 +66,11 @@ export class PlanningEngine {
         // Déclenché lorsqu'une date est sélectionnée.
         document.addEventListener("dateSelected", async () => {
             await this.viewport.loadView(this.currentView);
+        });
+
+        // Déclenché après la création d'un événement.
+        document.addEventListener("calendarEventCreated", async () => {
+            await this.viewport.refresh();
         });
     }
 

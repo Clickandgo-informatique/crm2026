@@ -1,0 +1,15 @@
+<div class="modal-overlay" data-modal-overlay>
+	<div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="{{ titleId }}">
+		<header class="modal-header">
+			<h2 id="{{ titleId }}">{{ title }}</h2>
+
+			<button class="modal-close" type="button" data-modal-close aria-label="Fermer">
+				&times;
+			</button>
+		</header>
+
+		<div class="modal-body">
+			{{ content|raw }}
+		</div>
+	</div>
+</div>

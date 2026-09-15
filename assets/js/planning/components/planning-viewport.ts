@@ -33,7 +33,7 @@ export class PlanningViewport {
     }
 
     /**
-     * Charge une vue du planning.
+     * Charge une vue complète du planning.
      */
     public async loadView(view: PlanningView): Promise<void> {
         if (!this.container) {
@@ -42,11 +42,11 @@ export class PlanningViewport {
 
         this.currentView = view;
 
-        // Charge le fragment Twig correspondant à la vue
+        // Charge le fragment Twig correspondant à la vue.
         const html = await this.viewLoader.load(view);
         this.container.innerHTML = html;
 
-        // Informe les autres composants que la vue est disponible
+        // Informe les autres composants que la vue est disponible.
         document.dispatchEvent(
             new CustomEvent("planningViewLoaded", {
                 detail: {
@@ -57,7 +57,7 @@ export class PlanningViewport {
 
         const configuration = PLANNING_VIEW_CONFIG[view];
 
-        // Les vues liste et ressources possèdent leur propre moteur de rendu
+        // Les vues liste et ressources possèdent leur propre moteur de rendu.
         switch (configuration.type) {
             case "list":
                 await this.loadListView();
@@ -68,14 +68,60 @@ export class PlanningViewport {
                 return;
         }
 
-        // Toutes les autres vues utilisent la grille calendrier
+        // Toutes les autres vues utilisent la grille calendrier.
         const grid = this.container.querySelector(".calendar-grid");
 
         if (!grid) {
             return;
         }
 
-        const events = await this.eventManager.load(view, getSelectedDate());
+        const events = await this.eventManager.load(
+            view,
+            getSelectedDate(),
+        );
+
+        await this.calendarRenderer.render(grid as HTMLElement, {
+            referenceDate: getSelectedDate(),
+            numberOfDays: configuration.numberOfDays,
+            events,
+            showTasks: true,
+        });
+    }
+
+    /**
+     * Recharge uniquement les données de la vue actuellement affichée.
+     *
+     * Le HTML de la vue n'est pas rechargé.
+     * Cela permet notamment de rafraîchir le calendrier après
+     * la création d'un événement sans recharger la page.
+     */
+    public async refresh(): Promise<void> {
+        if (!this.container) {
+            return;
+        }
+
+        const configuration = PLANNING_VIEW_CONFIG[this.currentView];
+
+        switch (configuration.type) {
+            case "list":
+                await this.loadListView();
+                return;
+
+            case "resource":
+                await this.loadResourceView();
+                return;
+        }
+
+        const grid = this.container.querySelector(".calendar-grid");
+
+        if (!grid) {
+            return;
+        }
+
+        const events = await this.eventManager.load(
+            this.currentView,
+            getSelectedDate(),
+        );
 
         await this.calendarRenderer.render(grid as HTMLElement, {
             referenceDate: getSelectedDate(),
@@ -98,7 +144,9 @@ export class PlanningViewport {
         }
 
         const response = await fetch(
-            `/planning/events/list?date=${getSelectedDate().toISOString().split("T")[0]}`,
+            `/planning/events/list?date=${getSelectedDate()
+                .toISOString()
+                .split("T")[0]}`,
         );
 
         if (!response.ok) {
@@ -118,7 +166,7 @@ export class PlanningViewport {
             return;
         }
 
-        // Charge les intervenants
+        // Charge les intervenants.
         const resourcesResponse = await fetch("/planning/resources");
 
         if (!resourcesResponse.ok) {
@@ -127,13 +175,13 @@ export class PlanningViewport {
 
         const resources = await resourcesResponse.json();
 
-        // Charge les événements de la semaine affichée
-        const events = await this.eventManager.load("week", getSelectedDate());
+        // Charge les événements de la semaine affichée.
+        const events = await this.eventManager.load(
+            "week",
+            getSelectedDate(),
+        );
 
-        console.log("RESOURCES", resources);
-        console.log("RESOURCE EVENTS", events);
-
-        // Génère la grille ressources
+        // Génère la grille ressources.
         this.resourceRenderer.render(
             container as HTMLElement,
             getSelectedDate(),

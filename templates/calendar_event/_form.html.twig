@@ -2,7 +2,10 @@
 {% endblock %}
 
 {% block body %}
-	{{ form_start(form) }}
+	{{ form_start(form, {
+		action: path('calendar_event_new'),
+		method: 'POST'
+	}) }}
 
 	<div class="form-section">
 		<h3>Événement</h3>
