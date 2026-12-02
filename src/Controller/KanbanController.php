@@ -15,7 +15,7 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 final class KanbanController extends AbstractController
 {
     // liste des tableaux
-    #[Route('/kanban', name: 'kanban_boards', methods: ['GET'])]
+    #[Route('/kanban/boards', name: 'kanban_boards', methods: ['GET'])]
     public function boards(KanbanBoardRepository $kanbanBoardRepository): Response
     {
         $boards = $kanbanBoardRepository->findAll();

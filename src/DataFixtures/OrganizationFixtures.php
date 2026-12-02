@@ -48,15 +48,10 @@ class OrganizationFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($organizations as [$tenantReference, $reference, $name]) {
             $organization = new Organization();
+
             $organization
                 ->setTenant($this->getReference($tenantReference, Tenant::class))
                 ->setName($name)
-                ->setAddress($faker->streetAddress())
-                ->setPostalCode($faker->postcode())
-                ->setCity($faker->city())
-                ->setCountry('FR')
-                ->setEmail($faker->companyEmail())
-                ->setPhone($faker->phoneNumber())
                 ->setWebsite('https://www.' . $faker->domainName());
 
             $manager->persist($organization);

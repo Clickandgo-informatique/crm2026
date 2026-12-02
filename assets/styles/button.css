@@ -1,17 +1,139 @@
-button,
-.btn {
+/* ========================================================= */
+/* BOUTONS GLOBAUX */
+/* ========================================================= */
+
+button {
     display: inline-flex;
-    justify-content: center;
-    padding: 5px 10px;    
-    background: #ffff;
-    border-radius: 10px;
-    border: 1px solid lightgray;
     align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+
+    font-family: var(--font-family);
+    font-weight: 600;
+    line-height: 1.4;
+
     cursor: pointer;
-    font-size: 0.95rem;
-    line-height: 35px;
-    text-decoration: none;
+    margin: 5px 0;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
-.btn i{
-    margin-right: 10px;
+
+/* ========================================================= */
+/* DIMENSIONS DES BOUTONS */
+/* ========================================================= */
+
+/* Très petit */
+button.btn-xs {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+}
+
+/* Petit */
+button.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+}
+
+/* Standard : dimension par défaut */
+button.btn-md {
+    padding: var(--space-s) var(--space-m);
+    font-size: 0.95rem;
+}
+
+/* Grand */
+button.btn-lg {
+    padding: 12px 22px;
+    font-size: 1.05rem;
+}
+
+/* Très grand */
+button.btn-xl {
+    padding: 15px 28px;
+    font-size: 1.15rem;
+}
+
+/* Bouton pleine largeur */
+button.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Bouton carré */
+button.btn-square {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+}
+
+/* ========================================================= */
+/* BOUTON PRIMAIRE */
+/* ========================================================= */
+
+button.primary,
+button[type="submit"] {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-bg);
+}
+
+button.primary:hover:not(:disabled),
+button[type="submit"]:hover:not(:disabled) {
+    background: var(--btn-primary-bg-hover);
+    border-color: var(--btn-primary-bg-hover);
+}
+
+button.primary:focus-visible,
+button[type="submit"]:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 2px var(--focus-bg),
+        0 0 0 4px var(--focus-border);
+}
+
+/* ========================================================= */
+/* BOUTON SECONDAIRE */
+/* ========================================================= */
+
+button.secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border-color: var(--border-color);
+}
+
+button.secondary:hover:not(:disabled) {
+    background: var(--btn-secondary-bg-hover);
+    border-color: var(--border-color);
+}
+
+button.secondary:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 2px var(--focus-bg),
+        0 0 0 4px var(--focus-border);
+}
+
+/* ========================================================= */
+/* BOUTON DÉSACTIVÉ */
+/* ========================================================= */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================================= */
+/* ACCESSIBILITÉ */
+/* ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
 }

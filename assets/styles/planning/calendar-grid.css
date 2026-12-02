@@ -16,12 +16,13 @@
 }
 .calendar-navigation {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
+    gap:5xp;
     align-items: center;
     width: fit-content;
-    margin: 10px auto;
-    gap: 10px;
-    color: darkblue;
+    margin: 5px auto;
+    background: red;
 }
 
 .calendar-header-cell {

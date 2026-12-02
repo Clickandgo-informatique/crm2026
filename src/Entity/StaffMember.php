@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
+use App\Entity\Traits\UuidTrait;
 use App\Repository\StaffMemberRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -19,6 +20,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 class StaffMember
 {
     use TimestampableTrait;
+    use UuidTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -60,9 +62,7 @@ class StaffMember
     )]
     private ?string $calendarColor = null;
 
-    #[ORM\ManyToOne(
-        inversedBy: 'staffMembers'
-    )]
+    #[ORM\ManyToOne(inversedBy: 'staffMembers')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Tenant $tenant = null;
 
@@ -81,6 +81,7 @@ class StaffMember
 
     public function __construct()
     {
+        $this->initializeUuid();
         $this->organizationMembers = new ArrayCollection();
         $this->events = new ArrayCollection();
     }
@@ -103,6 +104,7 @@ class StaffMember
     public function setFirstName(string $firstName): static
     {
         $this->firstName = trim($firstName);
+
         return $this;
     }
 
@@ -114,6 +116,7 @@ class StaffMember
     public function setLastName(string $lastName): static
     {
         $this->lastName = trim($lastName);
+
         return $this;
     }
 
@@ -133,6 +136,7 @@ class StaffMember
     public function setEmail(?string $email): static
     {
         $this->email = $email ? strtolower(trim($email)) : null;
+
         return $this;
     }
 
@@ -144,6 +148,7 @@ class StaffMember
     public function setPhone(?string $phone): static
     {
         $this->phone = $phone ? trim($phone) : null;
+
         return $this;
     }
 
@@ -155,6 +160,7 @@ class StaffMember
     public function setActive(bool $active): static
     {
         $this->active = $active;
+
         return $this;
     }
 
@@ -171,7 +177,10 @@ class StaffMember
      */
     public function setCalendarColor(?string $calendarColor): static
     {
-        $this->calendarColor = $calendarColor ? strtoupper(trim($calendarColor)) : null;
+        $this->calendarColor = $calendarColor
+            ? strtoupper(trim($calendarColor))
+            : null;
+
         return $this;
     }
 
@@ -183,6 +192,7 @@ class StaffMember
     public function setTenant(?Tenant $tenant): static
     {
         $this->tenant = $tenant;
+
         return $this;
     }
 
@@ -200,6 +210,7 @@ class StaffMember
             $this->organizationMembers->add($member);
             $member->setStaffMember($this);
         }
+
         return $this;
     }
 
@@ -210,6 +221,7 @@ class StaffMember
                 $member->setStaffMember(null);
             }
         }
+
         return $this;
     }
 
@@ -227,6 +239,7 @@ class StaffMember
             $this->events->add($event);
             $event->setStaffMember($this);
         }
+
         return $this;
     }
 
@@ -237,6 +250,7 @@ class StaffMember
                 $event->setStaffMember(null);
             }
         }
+
         return $this;
     }
 }

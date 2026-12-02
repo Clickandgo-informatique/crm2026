@@ -1,8 +1,24 @@
 {% extends "base.html.twig" %}
 {% block title %}
-	{{title}}
+	{{ title }}
 {% endblock %}
+
 {% block body %}
-	<h1 class="page-title">{{title}}</h1>
-	<div class="boards-grid"></div>
+	<h1 class="page-title main-title">{{ title }}</h1>
+	<button class="add-board-btn btn btn-xs btn-primary"><i class="fa-solid fa-table"></i>Ajouter tableau</button>
+
+	{% if boards is defined and boards is not empty %}
+		<div class="boards-grid">
+			{% for board in boards %}
+				<div class="card">
+					<div class="card-header">
+						<span class="card-title">{{ board.name }}</span>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	{% else %}
+		<p class="alert">Il n'existe encore aucun tableau.</p>
+	{% endif %}
 {% endblock %}
+

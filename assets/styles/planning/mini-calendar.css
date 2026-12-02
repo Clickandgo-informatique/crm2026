@@ -2,9 +2,9 @@
     display: flex;
     flex-direction: column;
     width: fit-content;
-    gap: 10px;
+    gap: 5px;
     background: rgb(242, 242, 242);
-    padding: 10px;
+    padding: 5px;
     border-radius: 10px;
     margin: 5px auto;
     box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.35);
@@ -17,6 +17,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0;
+}
+.btn-previous-month,.btn-next-month{
+    color:blue;
+    margin:0;
 }
 
 .active-month-label {
@@ -75,13 +80,13 @@
     color: darkgray;
 }
 
-.btn.btn-today {
+.btn-today {
     font-size: 0.8rem;
     display: flex;
     width: 100%;
     margin: 5px auto;
     text-transform: capitalize;
-    padding: 0;
+    padding: 3px;
 }
 
 .btn:hover {

@@ -1,18 +1,12 @@
-import { initBoardPage } from "./board/init";
+import {initBoardsPage } from "./boards/boards";
 
 console.log("kanban activé");
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    const boardsGrid = document.querySelector(".boards-grid");
-
-    if (boardsGrid instanceof HTMLElement) {
-        initBoardPage(boardsGrid);
-    }
-
-    const kanbanGrid = document.querySelector(".kanban-grid");
-
-    if (kanbanGrid instanceof HTMLElement) {
-        initBoardPage(kanbanGrid);
-    }
+    const boardsGrid=document.querySelector('.boards-grid');
+    const addBoardBtn = document.querySelector(".add-board-btn");
+    addBoardBtn?.addEventListener("click", () => {
+        initBoardsPage
+        console.log("bouton cliqué");
+    });
 });

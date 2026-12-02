@@ -1,285 +1,190 @@
+/* ========================================================= */
+/* MODE CLAIR — DESIGN SYSTEM COMPLET */
+/* ========================================================= */
+
 :root {
-    /* =========================
-       THEME LIGHT
-       ========================= */
+    /* ============================== */
+    /* PALETTE PRINCIPALE */
+    /* ============================== */
 
-    /* Backgrounds */
-    --color-bg-page: #f5f6f8;
-    --color-bg-surface: #ffffff;
-    --color-bg-sidebar: #ffffff;
-    --color-bg-header: #ffffff;
-    --color-bg-hover: #f0f2f5;
-    --color-bg-selected: #e8f0ff;
+    --color-primary: #1877f2;
+    --color-primary-hover: #166fe5;
+    --color-secondary: #42b72a;
+    --color-accent: #f7b928;
 
-    /* Textes */
-    --color-text-primary: #1f2937;
-    --color-text-secondary: #6b7280;
-    --color-text-muted: #9ca3af;
-    --color-text-inverse: #ffffff;
+    --color-danger: #e53e3e;
+    --color-danger-hover: #c53030;
 
-    /* Borders */
-    --color-border: #e5e7eb;
-    --color-border-light: #f0f0f0;
-    --color-border-focus: #2563eb;
+    /* ============================== */
+    /* TEXTE */
+    /* ============================== */
 
-    /* Primary */
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-primary-light: #dbeafe;
+    --text-primary: #1c1e21;
+    --text-secondary: #606770;
+    --text-muted: #8a8d91;
+    --text-inverse: #ffffff;
 
-    /* Status */
-    --color-success: #16a34a;
-    --color-warning: #d97706;
-    --color-danger: #dc2626;
-    --color-info: #0284c7;
+    /* ============================== */
+    /* FONDS */
+    /* ============================== */
 
+    --bg-primary: #f1f1f1;
+    --bg-secondary: #f0f2f5;
+    --bg-tertiary: #e4e6eb;
 
-    /* =========================
-       PLANNING
-       ========================= */
+    /* ============================== */
+    /* SURFACES */
+    /* ============================== */
 
-    /* Grid */
-    --planning-bg: var(--color-bg-surface);
-    --planning-grid-border: #e5e7eb;
-    --planning-slot-bg: #ffffff;
-    --planning-slot-hover: #f8fafc;
+    --surface-1: #ffffff;
+    --surface-2: #f7f8fa;
+    --surface-3: #f0f2f5;
 
-    /* Header */
-    --planning-header-bg: #ffffff;
-    --planning-header-text: var(--color-text-primary);
+    /* ============================== */
+    /* TABLE */
+    /* ============================== */
 
-    /* Jour sélectionné */
-    --planning-selected-day-bg: #eff6ff;
-    --planning-selected-day-border: #2563eb;
+    --table-bg: var(--surface-1);
+    --table-text: var(--text-primary);
+    --table-border: #e2e8f0;
+    --table-border-strong: #cbd5e0;
+    --table-head-bg: #f7fafc;
+    --table-head-text: var(--text-primary);
+    --table-row-alt: #f9fafb;
+    --table-row-hover: #edf2f7;
 
+    /* ============================== */
+    /* BORDURES */
+    /* ============================== */
 
-    /* Events */
-    --event-bg: #2563eb;
-    --event-text: #ffffff;
-    --event-border: #1d4ed8;
+    --border-color: #ccd0d5;
+    --border-light: #e4e6eb;
 
-    --event-task-bg: #16a34a;
-    --event-task-text: #ffffff;
+    /* ============================== */
+    /* FOCUS */
+    /* ============================== */
 
-    --event-appointment-bg: #2563eb;
-    --event-appointment-text: #ffffff;
+    --focus-bg: #e7f3ff;
+    --focus-border: var(--color-primary);
 
-    --event-warning-bg: #d97706;
-    --event-danger-bg: #dc2626;
+    /* ============================== */
+    /* FIELDSET */
+    /* ============================== */
 
+    --fieldset-bg: var(--surface-1);
+    --fieldset-border: var(--border-light);
+    --legend-color: var(--text-primary);
 
-    /* Resources */
-    --resource-header-bg: #f8fafc;
-    --resource-header-text: #111827;
-    --resource-cell-bg: #ffffff;
-    --resource-event-bg: #2563eb;
-    --resource-event-text: #ffffff;
+    /* ============================== */
+    /* BOUTONS */
+    /* ============================== */
 
+    --btn-primary-bg: var(--color-primary);
+    --btn-primary-bg-hover: var(--color-primary-hover);
+    --btn-primary-text: var(--text-inverse);
 
-    /* =========================
-       SIDEBAR
-       ========================= */
+    --btn-secondary-bg: var(--bg-tertiary);
+    --btn-secondary-bg-hover: #d8dadf;
+    --btn-secondary-text: var(--text-primary);
 
-    --sidebar-min-width: 60px;
-    --sidebar-max-width: 260px;
-    --sidebar-width: var(--sidebar-min-width);
+    --btn-danger-bg: var(--color-danger);
+    --btn-danger-bg-hover: var(--color-danger-hover);
+    --btn-danger-text: #ffffff;
 
-    --sidebar-bg: #ffffff;
-    --sidebar-border: #e5e7eb;
-
-    --sidebar-item-hover: #f3f4f6;
-    --sidebar-item-active: #dbeafe;
-
-
-    /* =========================
-       LAYOUT
-       ========================= */
-
-    --header-height: 64px;
-
-    --planning-tools-width: 320px;
-
-    --content-padding: 16px;
-
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-
-
-    /* =========================
-       SHADOWS
-       ========================= */
-
-    --shadow-sm:
-        0 1px 2px rgba(0,0,0,.05);
-
-    --shadow-md:
-        0 4px 12px rgba(0,0,0,.10);
-
-    --shadow-lg:
-        0 10px 25px rgba(0,0,0,.15);
-
-
-    /* =========================
-       TYPOGRAPHY
-       ========================= */
+    /* ============================== */
+    /* TYPOGRAPHIE */
+    /* ============================== */
 
     --font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
         sans-serif;
 
-    --font-size-xs: 0.75rem;
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.25rem;
-    --font-size-xl: 1.5rem;
+    --font-size-base: 16px;
+    --font-size-small: 14px;
+    --font-size-large: 20px;
 
+    /* ============================== */
+    /* RAYONS & OMBRES */
+    /* ============================== */
 
-    /* =========================
-       TRANSITIONS
-       ========================= */
+    --radius-small: 6px;
+    --radius: 8px;
+    --radius-large: 12px;
 
-    --transition-fast: .15s ease;
-    --transition-normal: .3s ease;
-    --transition-slow: .6s ease;
+    --shadow-light: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 2px 4px rgba(0, 0, 0, 0.12);
 
+    /* ============================== */
+    /* ESPACEMENTS */
+    /* ============================== */
 
-    /* =========================
-       Z INDEX
-       ========================= */
-
-    --z-sidebar: 100;
-    --z-header: 200;
-    --z-modal: 500;
-    --z-tooltip: 1000;
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 16px;
+    --space-l: 24px;
+    --space-xl: 32px;
 }
 
+/* ========================================================= */
+/* MODE SOMBRE */
+/* ========================================================= */
 
-/* =================================
-   THEME DARK
-   ================================= */
+.dark {
+    --color-primary: #4599ff;
+    --color-primary-hover: #3a8af0;
+    --color-secondary: #4cd137;
 
-[data-theme="dark"] {
+    --color-danger: #c53030;
+    --color-danger-hover: #9b2c2c;
 
-    /* Backgrounds */
-    --color-bg-page: #111827;
-    --color-bg-surface: #1f2937;
-    --color-bg-sidebar: #111827;
-    --color-bg-header: #1f2937;
-    --color-bg-hover: #374151;
-    --color-bg-selected: #1e3a8a;
+    /* Texte */
+    --text-primary: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --text-muted: #8a8d91;
+    --text-inverse: #000000;
 
+    /* Fonds */
+    --bg-primary: #18191a;
+    --bg-secondary: #242526;
+    --bg-tertiary: #3a3b3c;
 
-    /* Textes */
-    --color-text-primary: #f9fafb;
-    --color-text-secondary: #d1d5db;
-    --color-text-muted: #9ca3af;
-    --color-text-inverse: #111827;
+    /* Surfaces */
+    --surface-1: #242526;
+    --surface-2: #2f3031;
+    --surface-3: #3a3b3c;
 
+    /* ============================== */
+    /* TABLE */
+    /* ============================== */
 
-    /* Borders */
-    --color-border: #374151;
-    --color-border-light: #1f2937;
-    --color-border-focus: #60a5fa;
+    --table-bg: var(--surface-1);
+    --table-text: var(--text-primary);
+    --table-border: #2d3748;
+    --table-border-strong: #3a4553;
+    --table-head-bg: #2a2a2a;
+    --table-head-text: #ffffff;
+    --table-row-alt: #242424;
+    --table-row-hover: #2f2f2f;
 
+    /* Bordures */
+    --border-color: #3a3b3c;
+    --border-light: #4e4f50;
 
-    /* Primary */
-    --color-primary:
-        #60a5fa;
+    /* Focus */
+    --focus-bg: #263952;
+    --focus-border: var(--color-primary);
 
-    --color-primary-hover:
-        #93c5fd;
+    /* Fieldset */
+    --fieldset-bg: var(--surface-1);
+    --fieldset-border: #3a3b3c;
+    --legend-color: var(--text-primary);
 
-    --color-primary-light:
-        #1e3a8a;
+    /* Boutons */
+    --btn-primary-text: #000000;
+    --btn-secondary-bg: #3a3b3c;
+    --btn-secondary-bg-hover: #4e4f50;
 
-
-    /* Planning */
-
-    --planning-bg:
-        #1f2937;
-
-    --planning-grid-border:
-        #374151;
-
-    --planning-slot-bg:
-        #1f2937;
-
-    --planning-slot-hover:
-        #374151;
-
-
-    --planning-header-bg:
-        #1f2937;
-
-    --planning-header-text:
-        #f9fafb;
-
-
-    --planning-selected-day-bg:
-        #172554;
-
-    --planning-selected-day-border:
-        #60a5fa;
-
-
-    /* Events */
-
-    --event-bg:
-        #3b82f6;
-
-    --event-text:
-        #ffffff;
-
-    --event-border:
-        #60a5fa;
-
-
-    /* Resources */
-
-    --resource-header-bg:
-        #111827;
-
-    --resource-header-text:
-        #f9fafb;
-
-    --resource-cell-bg:
-        #1f2937;
-
-    --resource-event-bg:
-        #3b82f6;
-
-    --resource-event-text:
-        #ffffff;
-
-
-    /* Sidebar */
-
-    --sidebar-bg:
-        #111827;
-
-    --sidebar-border:
-        #374151;
-
-    --sidebar-item-hover:
-        #1f2937;
-
-    --sidebar-item-active:
-        #1e3a8a;
-
-
-    /* Shadows */
-
-    --shadow-sm:
-        0 1px 2px rgba(0,0,0,.3);
-
-    --shadow-md:
-        0 4px 12px rgba(0,0,0,.4);
-
-    --shadow-lg:
-        0 10px 25px rgba(0,0,0,.5);
+    /* Ombres */
+    --shadow-light: 0 1px 2px rgba(255, 255, 255, 0.05);
+    --shadow-medium: 0 2px 4px rgba(255, 255, 255, 0.08);
 }
