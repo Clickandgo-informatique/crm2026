@@ -31,6 +31,9 @@ class Country
     #[ORM\Column(length: 150, nullable: true)]
     private ?string $nativeName = null;
 
+    #[ORM\Column(length: 10, nullable: true)]
+    private ?string $flag = null;
+
     #[ORM\Column]
     private bool $enabled = true;
 
@@ -44,15 +47,22 @@ class Country
     private Collection $timeZones;
 
     /**
-     * @var Collection<int, CommuneReference>
+     * @var Collection<int, PlaceReference>
      */
-    #[ORM\OneToMany(mappedBy: 'country', targetEntity: CommuneReference::class)]
-    private Collection $communes;
+    #[ORM\OneToMany(mappedBy: 'country', targetEntity: PlaceReference::class)]
+    private Collection $places;
+
+    /**
+     * @var Collection<int, AdministrativeDivision>
+     */
+    #[ORM\OneToMany(mappedBy: 'country', targetEntity: AdministrativeDivision::class)]
+    private Collection $administrativeDivisions;
 
     public function __construct()
     {
         $this->timeZones = new ArrayCollection();
-        $this->communes = new ArrayCollection();
+        $this->places = new ArrayCollection();
+        $this->administrativeDivisions = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -67,7 +77,7 @@ class Country
 
     public function setIsoCode2(string $isoCode2): static
     {
-        $this->isoCode2 = strtoupper($isoCode2);
+        $this->isoCode2 = strtoupper(trim($isoCode2));
 
         return $this;
     }
@@ -79,7 +89,7 @@ class Country
 
     public function setIsoCode3(string $isoCode3): static
     {
-        $this->isoCode3 = strtoupper($isoCode3);
+        $this->isoCode3 = strtoupper(trim($isoCode3));
 
         return $this;
     }
@@ -91,7 +101,7 @@ class Country
 
     public function setNumericCode(string|int $numericCode): static
     {
-        $this->numericCode = str_pad((string) $numericCode, 3, '0', STR_PAD_LEFT);
+        $this->numericCode = str_pad(trim((string) $numericCode), 3, '0', STR_PAD_LEFT);
 
         return $this;
     }
@@ -103,7 +113,7 @@ class Country
 
     public function setName(string $name): static
     {
-        $this->name = $name;
+        $this->name = trim($name);
 
         return $this;
     }
@@ -115,7 +125,19 @@ class Country
 
     public function setNativeName(?string $nativeName): static
     {
-        $this->nativeName = $nativeName;
+        $this->nativeName = $nativeName !== null ? trim($nativeName) : null;
+
+        return $this;
+    }
+
+    public function getFlag(): ?string
+    {
+        return $this->flag;
+    }
+
+    public function setFlag(?string $flag): static
+    {
+        $this->flag = $flag !== null ? trim($flag) : null;
 
         return $this;
     }
@@ -172,30 +194,49 @@ class Country
     }
 
     /**
-     * @return Collection<int, CommuneReference>
+     * @return Collection<int, PlaceReference>
      */
-    public function getCommunes(): Collection
+    public function getPlaces(): Collection
     {
-        return $this->communes;
+        return $this->places;
     }
 
-    public function addCommune(CommuneReference $commune): static
+    public function addPlace(PlaceReference $place): static
     {
-        if (!$this->communes->contains($commune)) {
-            $this->communes->add($commune);
-            $commune->setCountry($this);
+        if (!$this->places->contains($place)) {
+            $place->setCountry($this);
         }
 
         return $this;
     }
 
-    public function removeCommune(CommuneReference $commune): static
+    public function removePlace(PlaceReference $place): static
     {
-        if ($this->communes->removeElement($commune)) {
-            if ($commune->getCountry() === $this) {
-                $commune->setCountry(null);
-            }
+        $this->places->removeElement($place);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, AdministrativeDivision>
+     */
+    public function getAdministrativeDivisions(): Collection
+    {
+        return $this->administrativeDivisions;
+    }
+
+    public function addAdministrativeDivision(AdministrativeDivision $division): static
+    {
+        if (!$this->administrativeDivisions->contains($division)) {
+            $division->setCountry($this);
         }
+
+        return $this;
+    }
+
+    public function removeAdministrativeDivision(AdministrativeDivision $division): static
+    {
+        $this->administrativeDivisions->removeElement($division);
 
         return $this;
     }
