@@ -1,0 +1,38 @@
+<div class="modal-overlay" data-modal-overlay>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>{{ title|default('Créer un tableau') }}</h2>
+
+            <button type="button" class="modal-close" data-modal-close>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            {{ form_start(form, {
+                action: path('kanban_board_create'),
+                attr: {
+                    class: 'board-form',
+                    'data-ajax-form': 'true',
+                    'data-ajax-target': '.boards-grid',
+                    'data-ajax-success': 'Le tableau a été créé avec succès.'
+                }
+            }) }}
+
+            {{ form_row(form.name) }}
+            {{ form_row(form.details) }}     
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" data-modal-close>
+                    Annuler
+                </button>
+
+                <button type="submit" class="btn-submit">
+                    Enregistrer
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,161 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Géographie - Pays{% endblock %}
+
+{% block body %}
+    <section class="admin-page">
+        <header class="admin-page-header">
+            <div>
+                <h1>Gestion des pays</h1>
+                <p>Consultation et contrôle du référentiel géographique.</p>
+            </div>
+
+            <form
+                method="post"
+                action="{{ path('admin_geography_import_countries') }}"
+                onsubmit="return confirm('Voulez-vous importer et actualiser les données des pays ?');"
+                class="action-button-form"
+            >
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('import_countries') }}"
+                >
+
+                <button type="submit" class="btn">
+                    <i class="fa-solid fa-rotate"></i>
+                    Importer / actualiser
+                </button>
+            </form>
+        </header>
+
+        {% set totalCountries = countries|length %}
+        {% set enabledCountries = 0 %}
+        {% set disabledCountries = 0 %}
+        {% set countriesWithoutFlag = 0 %}
+        {% set countriesWithMissingData = 0 %}
+
+        {% for country in countries %}
+            {% if country.enabled %}
+                {% set enabledCountries = enabledCountries + 1 %}
+            {% else %}
+                {% set disabledCountries = disabledCountries + 1 %}
+            {% endif %}
+
+            {% if country.flag is empty %}
+                {% set countriesWithoutFlag = countriesWithoutFlag + 1 %}
+            {% endif %}
+
+            {% if
+                country.isoCode2 is empty
+                or country.isoCode3 is empty
+                or country.numericCode is empty
+                or country.name is empty
+            %}
+                {% set countriesWithMissingData = countriesWithMissingData + 1 %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="admin-stats">
+            <article class="card">
+                <span class="card-label">Total des pays</span>
+                <strong>{{ totalCountries }}</strong>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Pays activés</span>
+                <strong>{{ enabledCountries }}</strong>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Pays désactivés</span>
+                <strong>{{ disabledCountries }}</strong>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Drapeaux absents</span>
+                <strong>{{ countriesWithoutFlag }}</strong>
+            </article>
+
+            <article class="card">
+                <span class="card-label">Données manquantes</span>
+                <strong>{{ countriesWithMissingData }}</strong>
+            </article>
+        </div>
+
+        <section class="admin-section">
+            <div class="admin-section-header">
+                <h2>Référentiel des pays</h2>
+                <span>{{ totalCountries }} pays</span>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table table">
+                    <thead>
+                        <tr>
+                            <th>Drapeau SVG</th>
+                            <th>Pays</th>
+                            <th>Nom natif</th>
+                            <th>ISO-2</th>
+                            <th>ISO-3</th>
+                            <th>Code numérique</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for country in countries %}
+                            <tr>
+                                <td class="country-flag">
+                                        {% if country.flag is not empty %}
+                                            <img
+                                                src="data:image/svg+xml,{{ country.flag|url_encode }}"
+                                                alt="Drapeau de {{ country.name }}"
+                                                width="32"
+                                                height="22"
+                                                loading="lazy"
+                                            >
+                                        {% else %}
+                                            <span class="status status-error">
+                                                Absent
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                <td>
+                                    <strong>{{ country.name }}</strong>                          
+                                    {{ country.nativeName ?: '—' }}
+                                </td>
+
+                                <td>{{ country.isoCode2 }}</td>
+                                <td>{{ country.isoCode3 }}</td>
+                                <td>{{ country.numericCode }}</td>
+
+                                <td>
+                                    
+                                </td>
+
+                                <td>
+                                    {% if country.enabled %}
+                                        <span class="status status-success">
+                                            Activé
+                                        </span>
+                                    {% else %}
+                                        <span class="status status-muted">
+                                            Désactivé
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="7">
+                                    Aucun pays enregistré.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+{% endblock %}

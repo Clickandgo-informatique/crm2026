@@ -1,0 +1,21 @@
+<div class="connection"> 
+    {% if app.user %} 
+        <span class="connected">
+            <span class="user-avatar"> 
+                <i class="fa-solid fa-user user-avatar-icon"></i>
+                {{ app.user.email }} 
+                {{ app.user.tenant }} 
+            </span> 
+            <div class="logout-zone">
+                <a
+                    href="{{ path('app_logout') }}"
+                    class="logout-text"
+                    aria-label="Se déconnecter"
+                    title="Se déconnecter"
+                ><i class="fa-solid fa-right-from-bracket logout-icon"></i></a> 
+            </div>
+    </div>
+    {% else %} 
+        <a class="connection-btn" href="{{ path('app_login') }}"><i class="fa-solid fa-right-to-bracket"></i>Se connecter</a>
+        <a class="connection-btn" href="{{ path('app_register') }}"><i class="fa-solid fa-user-plus"></i>S'inscrire</a> 
+{% endif %} </div>

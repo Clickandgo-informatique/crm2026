@@ -3,7 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
-use App\Entity\Enum\AddressUsageType;
+use App\Enum\AddressUsageType;
 use App\Repository\AddressRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

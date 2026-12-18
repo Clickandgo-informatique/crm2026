@@ -5,7 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Calendar;
 use App\Entity\Tenant;
 use App\Entity\User;
-use App\Entity\Enum\CalendarType;
+use App\Enum\CalendarType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;

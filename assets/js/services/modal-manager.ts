@@ -3,8 +3,6 @@ export class ModalManager {
     private container: HTMLElement;
 
     constructor() {
-        // Création du conteneur une seule fois lors de l'instanciation
-        // du gestionnaire.
         this.container = document.createElement("div");
         this.container.className = "modal-container";
 
@@ -13,22 +11,21 @@ export class ModalManager {
 
     /**
      * Ouvre une modale à partir du HTML fourni par le serveur.
-     *
-     * Le ModalManager ne construit pas le HTML de la modale.
-     * Celui-ci est généré côté Symfony/Twig.
-     *
-     * @param content HTML complet de la modale
-     * @returns Le contenu de la modale ou null si celui-ci est introuvable
      */
     public open(content: string): HTMLElement | null {
-        // Injecte le HTML généré par Twig dans le conteneur.
+        this.setContent(content);
+
+        return this.container.querySelector<HTMLElement>(".modal-content");
+    }
+
+    /**
+     * Remplace le contenu HTML de la modale.
+     */
+    public setContent(content: string): HTMLElement | null {
         this.container.innerHTML = content;
 
-        // Configure les interactions de fermeture.
         this.bindEvents();
 
-        // Retourne le contenu de la modale afin que le code appelant
-        // puisse accéder au formulaire et à ses champs.
         return this.container.querySelector<HTMLElement>(".modal-content");
     }
 
@@ -42,10 +39,6 @@ export class ModalManager {
 
     /**
      * Configure les événements liés à la fermeture de la modale.
-     *
-     * La fermeture peut être déclenchée :
-     * - par le bouton de fermeture ;
-     * - en cliquant sur l'overlay, en dehors du contenu.
      */
     private bindEvents(): void {
         const closeButton =
@@ -55,24 +48,20 @@ export class ModalManager {
             "[data-modal-overlay]",
         );
 
-        // Fermeture via le bouton "Fermer".
         closeButton?.addEventListener("click", () => {
             this.close();
         });
 
-        // Fermeture en cliquant sur l'overlay.
-        //
-        // On vérifie que la cible du clic est bien l'overlay lui-même
-        // afin d'éviter de fermer la modale lorsqu'on clique à l'intérieur
-        // de .modal-content.
         overlay?.addEventListener("click", (event) => {
             if (event.target === overlay) {
                 this.close();
             }
         });
-        // Fermeture avec la touche Escape.
+
+        document.removeEventListener("keydown", this.onKeyDown);
         document.addEventListener("keydown", this.onKeyDown);
     }
+
     /**
      * Gère les touches du clavier lorsque la modale est ouverte.
      */

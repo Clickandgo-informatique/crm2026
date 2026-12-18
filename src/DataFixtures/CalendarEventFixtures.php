@@ -4,7 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Calendar;
 use App\Entity\CalendarEvent;
-use App\Entity\Enum\EventType;
+use App\Enum\EventType;
 use App\Entity\StaffMember;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;

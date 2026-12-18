@@ -1,0 +1,171 @@
+/* ==========================================================
+   CARTES
+   ========================================================== */
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 1.5rem;
+    padding: 10px;
+    /* box-sizing: border-box; */
+}
+.card {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-m);
+    background: var(--surface-1);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-medium);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.card:has(> details[open]),
+details.card[open] {
+    border: 2px solid var(--color-primary);
+    box-shadow:
+        0 0 6px color-mix(in srgb, var(--color-primary) 35%, transparent),
+        0 0 14px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+/* ==========================================================
+   CONTENU DES CARTES
+   ========================================================== */
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Introduction des services */
+
+.audience-card-intro {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 20px 0;
+    box-sizing: border-box;
+}
+
+.audience-card-intro p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   CONTENEUR DE CARTES
+   ========================================================== */
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+    width: 100%;
+    max-width: 1200px;
+    margin: var(--space-xl) auto;
+}
+
+/* ==========================================================
+   CARTES DE NAVIGATION DES SERVICES
+   ========================================================== */
+
+.audience-card-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.link-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-m);
+    width: 100%;
+    min-height: 130px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--surface-1);
+    box-shadow: var(--shadow-light);
+    color: var(--text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        background var(--transition-base),
+        color var(--transition-base);
+}
+
+.link-card:hover {
+    background: var(--color-secondary);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-height: 90px;
+    min-width: 0;
+}
+
+.activity-icon {
+    flex: 0 0 auto;
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.activity-title {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+.activity-slogan-text {
+    margin: 5px 0 0;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .cards-wrapper {
+        padding: 10px;
+        margin: 0;
+    }
+    .audience-card-links {
+        padding: var(--space-s);
+    }
+
+    .link-card {
+        padding: 15px;
+    }
+}
+
+/* ==========================================================
+   ACCESSIBILITÉ
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .link-card {
+        transition: none;
+    }
+}

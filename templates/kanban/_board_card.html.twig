@@ -1,0 +1,21 @@
+<a href={{ path('kanban_board_show', {id: board.id}) }} class="board-card card" data-id="{{ board.id }}">
+    <div class="board-card-header">
+        <div class="board-card-img-wrapper"></div>
+        <details class="board-card-title">
+            <summary>
+                <span class="board-title">{{ board.name }}</span>
+            </summary>
+         
+            {% if board.details %}
+                <div class="board-description">
+                    {{ board.details }}
+                </div>
+                <div class="board-created-by">
+                    <span>Créé par {{ board.createdBy.email }}</span><br>
+                    <span>le {{ board.createdAt|date('d-m-Y') }}</span>
+                </div>            {% else %}
+                <p>Ce tableau ne dispose pas encore de description</p>
+            {% endif %}
+        </details>
+    </div>
+</a>

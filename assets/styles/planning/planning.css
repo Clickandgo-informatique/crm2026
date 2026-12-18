@@ -100,10 +100,10 @@
     display: flex;
     gap:5px;
     width: fit-content;
-    overflow-y: scroll;
-    background: red;
+    overflow-y: scroll;  
     align-items: center;
     justify-content: center;
+    overflow-x: scroll;
 }
 
 .btn.view-switch-btn-active {
@@ -135,6 +135,7 @@
     flex-direction: column;
     height: 100%;
     overflow: auto;
+    width:1000px;
 }
 
 .event-list {

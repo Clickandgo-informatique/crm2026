@@ -1,0 +1,188 @@
+/* ==========================================================
+   FORMULAIRES BACKEND
+   Version compacte pour les pages d'administration et modales
+   ========================================================== */
+
+.admin-form {
+    --admin-input-height: 36px;
+    --admin-input-padding: 7px 10px;
+    --admin-field-gap: 10px;
+    --admin-label-size: 0.85rem;
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    gap: var(--admin-field-gap);
+
+    border: 0;
+    border-radius: var(--radius-small);
+    background: var(--surface-2);
+    /* background: lightblue; */
+    box-shadow: none;
+}
+
+.admin-form:hover {
+    box-shadow: none;
+}
+
+/* Titres */
+.admin-form .form-title {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+/* Disposition des champs en ligne */
+.admin-form
+    .form-row-inline
+    > div
+    > input:not([type="checkbox"]):not([type="radio"]),
+.admin-form .form-row-inline > div > select,
+.admin-form .form-row-inline > div > textarea {
+    min-height: 36px;
+    height: 36px;
+    padding: 7px 10px;
+    font-size: 0.875rem;
+}
+
+/* Organisation des champs */
+
+.admin-form .form-column {
+    gap: 10px;
+}
+
+.admin-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-form .form-row > div {
+    margin-bottom: 0;
+}
+
+/* Labels */
+
+.admin-form .form-row label {
+    width: 100%;
+    margin: 0 0 2px 0;
+    font-size: var(--admin-label-size);
+    font-weight: 600;
+}
+
+/* Champs de saisie */
+
+.admin-form .form-row input:not([type="checkbox"]):not([type="radio"]),
+.admin-form .form-row select,
+.admin-form .form-row textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--admin-input-height);
+    height: var(--admin-input-height);
+    margin: 0;
+    padding: var(--admin-input-padding);
+    box-sizing: border-box;
+    border-radius: var(--radius-small);
+    font-size: 0.875rem;
+    line-height: 1.3;
+}
+
+/* Zones de texte */
+
+.admin-form .form-row textarea {
+    height: auto;
+    min-height: 75px;
+    resize: vertical;
+}
+
+/* Cases à cocher */
+
+.admin-form .form-row.checkbox-row,
+.admin-form .checkbox-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0;
+}
+
+.admin-form .form-row.checkbox-row label,
+.admin-form .checkbox-row label {
+    width: auto;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Fieldsets */
+
+.admin-form fieldset {
+    margin: 0;
+    padding: 10px;
+}
+
+.admin-form legend {
+    font-size: 0.9rem;
+}
+
+/* Messages d'erreur */
+
+.admin-form .form-error-message,
+.admin-form .invalid-feedback {
+    margin-top: 3px;
+    font-size: 0.8rem;
+}
+
+/* Indicateurs de dates */
+
+.admin-form .form-dates {
+    gap: 10px;
+}
+
+/* Champs de mot de passe */
+
+.admin-form .password-input-wrapper input {
+    min-height: var(--admin-input-height);
+    height: var(--admin-input-height);
+    padding-right: 40px;
+}
+
+.admin-form .reveal-password {
+    width: 36px;
+}
+
+.modal-body .admin-form {
+    padding: 8px;
+    margin: 0;
+    max-width: none;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .admin-form {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .admin-form .form-row input:not([type="checkbox"]):not([type="radio"]),
+    .admin-form .form-row select {
+        min-height: 38px;
+        height: 38px;
+    }
+
+    .admin-form .form-row textarea {
+        height: auto;
+        min-height: 75px;
+    }
+
+    .admin-form .form-dates {
+        grid-template-columns: 1fr;
+    }
+}

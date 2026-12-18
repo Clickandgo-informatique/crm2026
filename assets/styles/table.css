@@ -1,0 +1,228 @@
+/* ==========================================================
+   CONTENEUR RESPONSIVE
+   ========================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================
+   TABLEAU
+   ========================================================== */
+
+.table {
+    display: table;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: var(--table-bg);
+    color: var(--table-text);
+    font-size: 0.95rem;
+    margin: 10px auto;
+}
+
+/* Cellules */
+
+.table th,
+.table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--table-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* En-tête */
+
+.table thead th {
+    border-bottom: 2px solid var(--table-border-strong);
+    background-color: var(--table-head-bg);
+    color: var(--table-head-text);
+    font-weight: 600;
+}
+
+/* Lignes alternées */
+
+.table tbody tr:nth-child(even) {
+    background-color: var(--table-row-alt);
+}
+
+/* Survol */
+
+.table tbody tr:hover {
+    background-color: var(--table-row-hover);
+}
+
+/* ==========================================================
+   BOUTONS D'ACTION
+   ========================================================== */
+
+/* Groupe de boutons d'action */
+.table .table-actions {
+    display: flex;
+    width: fit-content;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-s);
+    padding: var(--space-s);
+}
+
+/* Formulaires des actions */
+.table .table-actions form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+/* Boutons et liens d'action */
+.table .table-actions .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+/* Bouton de suppression */
+.table .table-actions .delete-btn,
+.table .table-actions .delete-btn-icon {
+    cursor: pointer;
+    color: var(--color-primary);
+    border: none;
+    background: none;
+}
+
+/* Survol du bouton de suppression */
+.table .table-actions .delete-btn:hover {
+    background-color: red;
+}
+/* ==========================================================
+   RESPONSIVE : TABLEAU TRANSFORMÉ EN CARTES
+   ========================================================== */
+
+@media (max-width: 640px) {
+    /* Tableau */
+
+    .table {
+        display: block;
+        width: 100%;
+        background: none;
+        font-size: 0.85rem;
+    }
+
+    /* Masquer les en-têtes */
+
+    .table thead {
+        display: none;
+    }
+
+    .table .table-actions {
+        justify-content: flex-start;
+    }
+
+    .table .table-actions form {
+        display: inline-flex;
+    }
+
+    .table .table-actions .action-btn {
+        text-align: center;
+    }
+
+    /* Conteneur des cartes */
+
+    .table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* Chaque ligne devient une carte */
+
+    .table tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: var(--space-m);
+        padding: var(--space-s);
+        border: 1px solid var(--surface-1);
+        border-radius: var(--radius-medium);
+        background-color: var(--surface-1);
+        box-shadow: 2px 2px 2px rgb(0 0 0 / 35%);
+    }
+
+    /* Fond identique pour toutes les cartes */
+
+    .table tbody tr:nth-child(even),
+    .table tbody tr:nth-child(odd),
+    .table tbody tr:hover {
+        background-color: var(--surface-1);
+    }
+
+    /* Cellules des cartes */
+
+    .table tbody tr > td {
+        display: grid;
+        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-s);
+        width: 100%;
+        min-width: 0;
+        padding: var(--space-s) 0.75rem;
+        border: none;
+        background-color: transparent;
+        text-align: left;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    /* Libellés des colonnes */
+
+    .table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        min-width: 0;
+        color: var(--table-text);
+        font-weight: 700;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    /* Contenu des cellules */
+
+    .table tbody tr > td > * {
+        min-width: 0;
+        max-width: 100%;
+        text-align: left;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* Éléments de notation et de statut */
+
+    .rating-value-stars,
+    .rating-status-select {
+        flex: 1 0 60%;
+        text-align: right;
+    }
+
+    /* Groupe de boutons d'action */
+
+    .table .actions-buttons {
+        flex-direction: column;
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================================
+   ACCESSIBILITÉ
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .table *,
+    .table-responsive {
+        scroll-behavior: auto;
+    }
+}

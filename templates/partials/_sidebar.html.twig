@@ -1,8 +1,26 @@
 <aside class="sidebar">
+	<button type="button" id="sidebar-toggle" class="sidebar-toggle">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+	
 	<div class="sidebar-content">
 		<a href="{{ path('user_preferences') }}" class="btn btn-small user-preferences">
 			<i class="fa-solid fa-cogs"></i>
 			<span>Preferences</span>
 		</a>
+
+		{% if is_granted('ROLE_SUPER_ADMIN') %}
+			<div class="sidebar-section">
+				<h3>Administration</h3>
+
+				<a
+					href="{{ path('admin_geography_countries') }}"
+					class="btn btn-small"
+				>
+					<i class="fa-solid fa-earth-europe"></i>
+					<span>Géographie</span>
+				</a>
+			</div>
+		{% endif %}
 	</div>
 </aside>

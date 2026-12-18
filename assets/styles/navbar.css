@@ -1,8 +1,280 @@
-nav{
-    display:flex;
-    width:100%;
+/* ===============================
+   NAVIGATION DESKTOP
+   =============================== */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    background: var(--surface-1);
+}
+
+.navbar-links {
+    display: flex;
     justify-content: center;
     align-items: center;
-    height: 60px;
-    border:1px solid lightgray;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--surface-1);
+    font-weight: 900;
+}
+
+.navbar-links ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--space-s);
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-links li {
+    list-style: none;
+    min-width: 0;
+    margin: 0;
+}
+
+.navbar-links a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--color-primary);
+    padding: 8px 9px;
+    border-radius: var(--radius-small);
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.navbar-links a i {
+    margin-right: 3px;
+}
+
+.navbar-links a:hover {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+.navbar-links a.active {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+:root.dark .navbar-links a:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+:root.dark .navbar-links a.active {
+    background: var(--color-primary-hover);
+    color: var(--text-inverse);
+}
+
+/* ===============================
+   CONNEXION
+   =============================== */
+
+.connection {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: fit-content;
+    padding: var(--space-s) var(--space-m);
+    background: var(--surface-1);
+}
+
+.connection p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.connection a {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.connection-btn {
+    display: inline-flex;
+    width: 100%;
+    padding: 8px 15px;
+    align-items: center;
+}
+
+.connection-btn:hover {
+    background: var(--color-primary);
+    box-shadow: var(--shadow-light);
+    color: var(--text-inverse);
+    border-radius: 30px;
+}
+
+.connected {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logout-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.logout-icon {
+    margin: 0;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--color-primary);
+    box-shadow: var(--shadow-medium);
+    border-radius: 30px;
+    border: 2px solid var(--color-primary);
+}
+
+/* ===============================
+   ADAPTATION DESKTOP
+   =============================== */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+    .main-nav {
+        min-width: 0;
+    }
+
+    .navbar-links {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .navbar-links ul {
+        gap: 0;
+    }
+
+    .navbar-links li {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .navbar-links a {
+        gap: 4px;
+        padding: 8px 5px;
+        font-size: 0.8rem;
+    }
+
+    .connection {
+        flex-shrink: 1;
+        gap: var(--space-xs);
+        padding: var(--space-xs);
+    }
+
+    .connected {
+        gap: 10px;
+    }
+
+    .logout-icon {
+        padding: 7px;
+        font-size: 1.5rem;
+    }
+}
+
+/* ===============================
+   RESPONSIVE MOBILE
+   =============================== */
+
+@media (max-width: 900px) {
+    .main-nav {
+        display: flex;
+        flex-direction: column;
+        grid-column: 1 / -1;
+        grid-row: 3;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .navbar-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        padding: 0;
+        border-bottom-width: 0;
+        transition:
+            max-height 0.6s ease,
+            opacity 0.2s ease,
+            visibility 0.6s ease;
+    }
+
+    .navbar-links.open {
+        max-height: 500px;
+        opacity: 1;
+        visibility: visible;
+        overflow-y: auto;
+        border-bottom-width: 3px;
+    }
+
+    .navbar-links ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-m);
+        width: 100%;
+        padding: var(--space-m);
+        box-sizing: border-box;
+    }
+
+    .navbar-links ul li {
+        display: flex;
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .navbar-links ul li:hover {
+        background: var(--color-primary);
+    }
+
+    .navbar-links ul li:hover > a {
+        color: var(--text-inverse);
+    }
+
+    .navbar-links ul li a {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 1rem;
+    }
+
+    .navbar-links ul li a:hover {
+        background: none;
+    }
+
+    .connection {
+        flex-direction: column;
+        gap: 5px;
+        width: auto;
+        justify-content: center;
+        padding: var(--space-xs);
+    }
+
+    .logout-text {
+        font-size: 0;
+    }
 }

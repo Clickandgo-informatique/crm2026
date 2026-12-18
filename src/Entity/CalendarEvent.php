@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
-use App\Entity\Enum\EventStatus;
-use App\Entity\Enum\EventType;
+use App\Enum\EventStatus;
+use App\Enum\EventType;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\CalendarEventRepository;
 use Doctrine\DBAL\Types\Types;

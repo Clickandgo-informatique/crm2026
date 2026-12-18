@@ -1,0 +1,126 @@
+/* ==========================================================
+   DROPZONE
+   ========================================================== */
+
+.dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 40px;
+    border: 2px dashed #888;
+    border-radius: var(--radius-medium);
+    background: #fafafa;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+    border-color: var(--color-primary);
+}
+
+/* Espace entre dropzone et aperçu */
+
+.dropzone-wrapper > .dropzone {
+    margin-bottom: var(--space-m);
+}
+
+/* ==========================================================
+   COMPTEUR
+   ========================================================== */
+
+.dz-counter {
+    margin-bottom: var(--space-s);
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ==========================================================
+   GRILLE DES IMAGES
+   ========================================================== */
+
+.preview-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: var(--space-m);
+}
+
+.preview-container img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-small);
+}
+
+/* ==========================================================
+   VIGNETTES
+   ========================================================== */
+
+.dz-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: dzFadeIn 0.25s ease-out forwards;
+}
+
+/* Animation d'apparition */
+
+@keyframes dzFadeIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animation de suppression */
+
+.dz-thumb.dz-removing {
+    animation: dzFadeOut 0.25s ease-in forwards;
+}
+
+@keyframes dzFadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+/* ==========================================================
+   BOUTON DE SUPPRESSION
+   ========================================================== */
+
+.dz-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* ==========================================================
+   ACCESSIBILITÉ
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .dz-thumb,
+    .dz-thumb.dz-removing {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

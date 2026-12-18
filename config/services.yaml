@@ -4,9 +4,8 @@
 # Files in the packages/ subdirectory configure your dependencies.
 # See also https://symfony.com/doc/current/service_container/import.html
 
-# Put parameters here that don't need to change on each machine where the app is deployed
+# Put parameters here that don't need to change on each machine where the app is deployed.
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
-parameters:
 
 services:
     # Default configuration for services in this file
@@ -18,9 +17,13 @@ services:
     App\:
         resource: "../src/"
 
-    # Explicit configuration for the countries import command
-    App\Geography\Command\ImportCountriesCommand:
+    # Explicit configuration for the countries import
+    App\Admin\Geography\Import\CountryImporter:
         arguments:
-            $projectDir: '%kernel.project_dir%'
+            $projectDir: "%kernel.project_dir%"
+
+    App\Admin\Geography\Command\ImportCountriesCommand:
+        arguments:
+            $projectDir: "%kernel.project_dir%"
 
     # Add more service definitions here when explicit configuration is needed

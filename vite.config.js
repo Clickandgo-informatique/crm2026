@@ -5,6 +5,11 @@ export default defineConfig({
     build: {
         outDir: "../public/build",
         emptyOutDir: true,
+        rollupOptions: {
+            input: {
+                app: "assets/app.js",
+            },
+        },
     },
     server: {
         host: true,

@@ -1,0 +1,209 @@
+/* ==========================================================
+   FLEXBOX
+   ========================================================== */
+
+.flex {
+    display: flex;
+    min-width: 0;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-nowrap {
+    flex-wrap: nowrap;
+}
+
+/* ==========================================================
+   RÉPARTITION
+   ========================================================== */
+
+.flex-1 {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.flex-2 {
+    flex: 2 1 0;
+    min-width: 0;
+}
+
+.flex-3 {
+    flex: 3 1 0;
+    min-width: 0;
+}
+
+.flex-4 {
+    flex: 4 1 0;
+    min-width: 0;
+}
+
+.flex-5 {
+    flex: 5 1 0;
+    min-width: 0;
+}
+
+.flex-auto {
+    flex: 1 1 auto;
+}
+
+.flex-none {
+    flex: none;
+}
+
+/* ==========================================================
+   JUSTIFICATION
+   ========================================================== */
+.ml-auto {
+    margin-left: auto;
+}
+.mr-auto {
+    margin-right: auto;
+}
+.justify-self-end {
+    justify-self: flex-end;
+}
+.justify-start {
+    justify-content: flex-start !important;
+}
+
+.justify-center {
+    justify-content: center !important;
+}
+
+.justify-end {
+    justify-content: flex-end !important;
+}
+
+.justify-between {
+    justify-content: space-between !important;
+}
+
+.justify-around {
+    justify-content: space-around !important;
+}
+
+.justify-evenly {
+    justify-content: space-evenly !important;
+}
+
+/* ==========================================================
+   ALIGNEMENT DES ÉLÉMENTS
+   ========================================================== */
+
+.align-start {
+    align-items: flex-start;
+}
+
+.align-center {
+    align-items: center !important;
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.align-stretch {
+    align-items: stretch;
+}
+
+/* ==========================================================
+   ALIGNEMENT INDIVIDUEL
+   ========================================================== */
+
+.align-self-start {
+    align-self: flex-start;
+}
+
+.align-self-center {
+    align-self: center;
+}
+
+.align-self-end {
+    align-self: flex-end;
+}
+
+.align-self-stretch {
+    align-self: stretch;
+}
+
+/* ==========================================================
+   ESPACEMENTS
+   ========================================================== */
+
+.gap-xs {
+    gap: var(--space-xs);
+}
+
+.gap-s {
+    gap: var(--space-s);
+}
+
+.gap-m {
+    gap: var(--space-m);
+}
+
+.gap-l {
+    gap: var(--space-l);
+}
+
+.gap-xl {
+    gap: var(--space-xl);
+}
+
+/* Espacement horizontal */
+
+.column-gap-xs {
+    column-gap: var(--space-xs);
+}
+
+.column-gap-s {
+    column-gap: var(--space-s);
+}
+
+.column-gap-m {
+    column-gap: var(--space-m);
+}
+
+.column-gap-l {
+    column-gap: var(--space-l);
+}
+
+.column-gap-xl {
+    column-gap: var(--space-xl);
+}
+
+/* Espacement vertical */
+
+.row-gap-xs {
+    row-gap: var(--space-xs);
+}
+
+.row-gap-s {
+    row-gap: var(--space-s);
+}
+
+.row-gap-m {
+    row-gap: var(--space-m);
+}
+
+.row-gap-l {
+    row-gap: var(--space-l);
+}
+
+.row-gap-xl {
+    row-gap: var(--space-xl);
+}

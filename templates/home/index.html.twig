@@ -1,8 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}ClickAndGo 2027 page d'accueil{% endblock %}
+{% block title %}ClickAndGo 2027 - Page d'accueil{% endblock %}
 
 {% block body %}
-<h1 class="text-center"><i class="fa-regular fa-handshake title-icon"></i>Bienvenue sur Clickandgo 2027</h1>
-<h2 class="text-center">coucou</h2>
+
+    {% if app.user %}
+        <h1 class="text-center main-title">
+            <i class="fa-regular fa-handshake"></i>
+            Bienvenue sur Clickandgo 2027
+        </h1>
+        <h2 class="text-center">Bonjour {{ app.user.email }}</h2>
+
+        {% if is_granted('ROLE_SUPER_ADMIN') %}
+            <h3>Administration générale</h3>
+        {% elseif app.user.tenant %}
+            <h3>Espace de travail : {{ app.user.tenant.name }}</h3>
+        {% else %}
+            <h3>Aucun espace de travail associé</h3>
+        {% endif %}    
+    {% else %}
+        <div class="welcome-message">
+            <p>Bonjour, veuillez vous connecter pour accéder à l'application Click and Go !</p>
+        </div>
+    {% endif %}
+
 {% endblock %}

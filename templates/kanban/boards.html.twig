@@ -1,24 +1,24 @@
-{% extends "base.html.twig" %}
+{% extends 'base.html.twig' %}
+
 {% block title %}
 	{{ title }}
 {% endblock %}
 
 {% block body %}
-	<h1 class="page-title main-title">{{ title }}</h1>
-	<button class="add-board-btn btn btn-xs btn-primary"><i class="fa-solid fa-table"></i>Ajouter tableau</button>
+	<h1 class="main-title">
+		{{ title }}
+	</h1>
 
-	{% if boards is defined and boards is not empty %}
-		<div class="boards-grid">
-			{% for board in boards %}
-				<div class="card">
-					<div class="card-header">
-						<span class="card-title">{{ board.name }}</span>
-					</div>
-				</div>
-			{% endfor %}
-		</div>
-	{% else %}
-		<p class="alert">Il n'existe encore aucun tableau.</p>
-	{% endif %}
+	<a
+		href="{{ path('kanban_board_create') }}"
+		class="btn-add-board btn btn-md btn-primary"
+		data-ajax-modal="true"
+	>
+		<i class="fa-solid fa-table"></i>
+		Ajouter tableau
+	</a>
+
+	{% include 'kanban/_board_grid.html.twig' with {
+        boards: boards
+    } %}
 {% endblock %}
-

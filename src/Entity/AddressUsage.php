@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Entity\Enum\AddressUsageType;
+use App\Enum\AddressUsageType;
 use App\Repository\AddressUsageRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;

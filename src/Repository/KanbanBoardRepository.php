@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\KanbanBoard;
+use App\Entity\Tenant;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +17,34 @@ class KanbanBoardRepository extends ServiceEntityRepository
         parent::__construct($registry, KanbanBoard::class);
     }
 
-    //    /**
-    //     * @return KanbanBoard[] Returns an array of KanbanBoard objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('k')
-    //            ->andWhere('k.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('k.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Récupère les tableaux d'un tenant dans leur ordre d'affichage.
+     *
+     * @return KanbanBoard[]
+     */
+    public function findByTenant(Tenant $tenant): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.tenant = :tenant')
+            ->setParameter('tenant', $tenant)
+            ->orderBy('b.position', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?KanbanBoard
-    //    {
-    //        return $this->createQueryBuilder('k')
-    //            ->andWhere('k.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * Retourne la position maximale des tableaux d'un tenant.
+     * Retourne -1 si aucun tableau n'existe.
+     */
+    public function findMaxPosition(Tenant $tenant): int
+    {
+        $result = $this->createQueryBuilder('b')
+            ->select('MAX(b.position)')
+            ->andWhere('b.tenant = :tenant')
+            ->setParameter('tenant', $tenant)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $result !== null ? (int) $result : -1;
+    }
 }

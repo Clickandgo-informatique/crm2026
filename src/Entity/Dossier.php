@@ -2,7 +2,7 @@
 
 namespace App\Entity;
 
-use App\Entity\Enum\DossierStatus;
+use App\Enum\DossierStatus;
 use App\Entity\Traits\TimestampableTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;

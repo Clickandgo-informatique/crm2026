@@ -1,8 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Kanban
-{% endblock %}
+{% block title %}Tableau : {{ board.name }}{% endblock %}
 
-{% block body %}	
-    <div class="kanban-grid"></div>
+{% block body %}
+    <div class="kanban-board-header">
+        <span class="board-title">{{ board.name }}</span>
+
+        <div class="board-created-by">
+            <span>Créé par {{ board.createdBy.email }}</span>
+            <span>le {{ board.createdAt|date('d-m-Y') }}</span>
+        </div>
+    </div>
+
+    <div
+        class="board-page"
+        data-component="boardpage"
+        data-board-id="{{ board.id }}"
+        data-csrf-token="{{ csrf_token('kanban') }}"
+        data-card-edit-url="{{ path('kanban_card_edit', {id: 'CARD_ID'}) }}"
+    >
+        <div class="kanban-columns"></div>
+    </div>
 {% endblock %}

@@ -1,0 +1,70 @@
+/* Accordéons */
+details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    background: var(--color-background);
+    margin-bottom: 10px;
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow-light);
+}
+
+/* En-tête */
+summary {
+    display: flex;
+    font-size: 0.8rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+    background: var(--surface-1);
+}
+
+/* Suppression du marqueur natif */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::marker {
+    content: "";
+}
+
+/* Icône d'ouverture */
+summary::after {
+    content: "\f078";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+/* Accordéon ouvert */
+details[open] summary {
+    border-bottom: 1px solid var(--color-border);
+}
+
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+/* Survol */
+summary:hover {
+    background-color: var(--color-background-hover);
+}
+
+/* Contenu */
+details > :not(summary) {
+    padding: 16px;
+}
+
+/* Espacement entre accordéons */
+details + details {
+    margin-top: 10px;
+}

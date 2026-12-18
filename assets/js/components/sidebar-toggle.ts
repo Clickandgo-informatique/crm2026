@@ -12,8 +12,8 @@ export class SidebarToggle {
 
             const icon = button.querySelector("i");
 
-            icon?.classList.toggle("fa-chevron-right", !collapsed);
-            icon?.classList.toggle("fa-chevron-left", collapsed);
+            icon?.classList.toggle("fa-chevron-left", !collapsed);
+            icon?.classList.toggle("fa-chevron-right", collapsed);
         });
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
-use App\Entity\Enum\CalendarType;
+use App\Enum\CalendarType;
 use App\Repository\CalendarRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

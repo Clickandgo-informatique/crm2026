@@ -1,0 +1,38 @@
+<div class="modal-overlay" data-modal-overlay>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>{{ title|default('Modifier la carte') }}</h2>
+
+            <button type="button" class="modal-close" data-modal-close>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            {{ form_start(form, {
+                action: path('kanban_card_edit', {id: card.id}),
+                attr: {
+                    class: 'card-form',
+                    'data-ajax-form': 'true',
+                    'data-ajax-target': '[data-card-id="' ~ card.id ~ '"]',
+                    'data-ajax-success': 'La carte a été modifiée avec succès.'
+                }
+            }) }}
+
+            {{ form_row(form.title) }}
+            {{ form_row(form.description) }}
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" data-modal-close>
+                    Annuler
+                </button>
+
+                <button type="submit" class="btn-submit">
+                    Enregistrer
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>

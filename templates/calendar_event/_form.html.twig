@@ -4,7 +4,10 @@
 {% block body %}
 	{{ form_start(form, {
 		action: path('calendar_event_new'),
-		method: 'POST'
+		method: 'POST',
+		attr: {
+        'data-ajax-form': true
+    }
 	}) }}
 
 	<div class="form-section">

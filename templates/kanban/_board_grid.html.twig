@@ -1,0 +1,11 @@
+<div class="boards-grid">
+    {% if boards is not empty %}
+        {% for board in boards %}
+            {% include "kanban/_board_card.html.twig" %}
+        {% endfor %}
+    {% else %}
+        <p class="alert">
+            Il n'existe encore aucun tableau.
+        </p>
+    {% endif %}
+</div>

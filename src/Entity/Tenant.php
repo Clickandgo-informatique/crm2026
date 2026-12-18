@@ -35,9 +35,7 @@ class Tenant
     private ?int $id = null;
 
     #[ORM\Column(length: 150, unique: true)]
-    #[Assert\NotBlank(
-        message: 'Le nom du tenant est obligatoire.'
-    )]
+    #[Assert\NotBlank(message: 'Le nom du tenant est obligatoire.')]
     #[Assert\Length(
         min: 2,
         max: 150,
@@ -47,9 +45,7 @@ class Tenant
     private ?string $name = null;
 
     #[ORM\Column(length: 50, unique: true)]
-    #[Assert\NotBlank(
-        message: 'Le code du tenant est obligatoire.'
-    )]
+    #[Assert\NotBlank(message: 'Le code du tenant est obligatoire.')]
     #[Assert\Length(
         min: 2,
         max: 50,
@@ -63,9 +59,7 @@ class Tenant
     private ?string $code = null;
 
     #[ORM\Column(length: 150, unique: true)]
-    #[Assert\NotBlank(
-        message: 'Le slug est obligatoire.'
-    )]
+    #[Assert\NotBlank(message: 'Le slug est obligatoire.')]
     #[Assert\Length(
         min: 2,
         max: 150,
@@ -86,9 +80,7 @@ class Tenant
     private ?string $logo = null;
 
     #[ORM\Column(length: 7)]
-    #[Assert\NotBlank(
-        message: 'La couleur principale est obligatoire.'
-    )]
+    #[Assert\NotBlank(message: 'La couleur principale est obligatoire.')]
     #[Assert\Regex(
         pattern: '/^#[0-9A-Fa-f]{6}$/',
         message: 'La couleur principale doit être au format #RRGGBB.'
@@ -96,9 +88,7 @@ class Tenant
     private string $primaryColor = '#1F4E79';
 
     #[ORM\Column(length: 7)]
-    #[Assert\NotBlank(
-        message: 'La couleur secondaire est obligatoire.'
-    )]
+    #[Assert\NotBlank(message: 'La couleur secondaire est obligatoire.')]
     #[Assert\Regex(
         pattern: '/^#[0-9A-Fa-f]{6}$/',
         message: 'La couleur secondaire doit être au format #RRGGBB.'
@@ -106,9 +96,7 @@ class Tenant
     private string $secondaryColor = '#4F81BD';
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Url(
-        message: 'Le site internet doit être une URL valide.'
-    )]
+    #[Assert\Url(message: 'Le site internet doit être une URL valide.')]
     #[Assert\Length(
         max: 255,
         maxMessage: 'Le site internet ne peut pas dépasser {{ limit }} caractères.'
@@ -116,12 +104,8 @@ class Tenant
     private ?string $website = null;
 
     #[ORM\Column(length: 180)]
-    #[Assert\NotBlank(
-        message: 'L’adresse e-mail est obligatoire.'
-    )]
-    #[Assert\Email(
-        message: 'L’adresse e-mail est invalide.'
-    )]
+    #[Assert\NotBlank(message: 'L’adresse e-mail est obligatoire.')]
+    #[Assert\Email(message: 'L’adresse e-mail est invalide.')]
     #[Assert\Length(
         max: 180,
         maxMessage: 'L’adresse e-mail ne peut pas dépasser {{ limit }} caractères.'
@@ -136,25 +120,23 @@ class Tenant
     private ?string $phone = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(
-        message: 'Le fuseau horaire est obligatoire.'
-    )]
-    #[Assert\Timezone(
-        message: 'Le fuseau horaire sélectionné est invalide.'
-    )]
+    #[Assert\NotBlank(message: 'Le fuseau horaire est obligatoire.')]
+    #[Assert\Timezone(message: 'Le fuseau horaire sélectionné est invalide.')]
     private string $timezone = 'Europe/Paris';
 
     #[ORM\Column(length: 10)]
-    #[Assert\NotBlank(
-        message: 'La langue est obligatoire.'
-    )]
-    #[Assert\Locale(
-        message: 'La langue sélectionnée est invalide.'
-    )]
+    #[Assert\NotBlank(message: 'La langue est obligatoire.')]
+    #[Assert\Locale(message: 'La langue sélectionnée est invalide.')]
     private string $locale = 'fr_FR';
 
     #[ORM\Column]
     private bool $enabled = true;
+
+    #[ORM\OneToMany(
+        mappedBy: 'tenant',
+        targetEntity: User::class
+    )]
+    private Collection $users;
 
     #[ORM\OneToMany(
         mappedBy: 'tenant',
@@ -176,6 +158,7 @@ class Tenant
 
     public function __construct()
     {
+        $this->users = new ArrayCollection();
         $this->organizations = new ArrayCollection();
         $this->calendars = new ArrayCollection();
         $this->staffMembers = new ArrayCollection();
@@ -186,7 +169,6 @@ class Tenant
         return $this->name ?? '';
     }
 
-    // getters et setters...
     public function getId(): ?int
     {
         return $this->id;
@@ -342,6 +324,33 @@ class Tenant
     }
 
     /**
+     * @return Collection<int, User>
+     */
+    public function getUsers(): Collection
+    {
+        return $this->users;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->users->contains($user)) {
+            $this->users->add($user);
+            $user->setTenant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        if ($this->users->removeElement($user) && $user->getTenant() === $this) {
+            $user->setTenant(null);
+        }
+
+        return $this;
+    }
+
+    /**
      * @return Collection<int, Organization>
      */
     public function getOrganizations(): Collection
@@ -398,6 +407,7 @@ class Tenant
 
         return $this;
     }
+
     /**
      * @return Collection<int, StaffMember>
      */
