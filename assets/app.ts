@@ -2,7 +2,7 @@ import "./styles/app.css";
 import "./js/theme.js";
 
 import { SidebarToggle } from "./js/components/sidebar-toggle.ts";
-// import { ChecklistBuilder } from "./js/components/checklist-builder.ts";
+import { TaskListBuilder } from "./js/components/tasklist-builder.ts";
 import { PlanningComponent } from "./js/planning/index.ts";
 import { ComponentManager } from "./js/services/component-manager.ts";
 import { FlashManager } from "./js/services/flash-manager.ts";
@@ -26,6 +26,7 @@ componentManager.register("flash", flashManager);
 componentManager.register("ajax", ajaxManager);
 componentManager.register("planning", new PlanningComponent());
 componentManager.register("boardpage", new BoardPageComponent());
+componentManager.register("checklist", new TaskListBuilder());
 
 componentManager.initialize();
 

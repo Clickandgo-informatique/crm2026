@@ -1,0 +1,425 @@
+{
+    "version": "1.0",
+    "colors": [
+        {
+            "id": "red-100",
+            "name": "Rouge très clair",
+            "category": "red",
+            "level": 100,
+            "rgb": [
+                254,
+                226,
+                226
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 17.19
+        },
+        {
+            "id": "red-200",
+            "name": "Rouge clair",
+            "category": "red",
+            "level": 200,
+            "rgb": [
+                254,
+                202,
+                202
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 14.52
+        },
+        {
+            "id": "red-300",
+            "name": "Rouge doux",
+            "category": "red",
+            "level": 300,
+            "rgb": [
+                252,
+                165,
+                165
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 11.06
+        },
+        {
+            "id": "red-400",
+            "name": "Rouge moyen",
+            "category": "red",
+            "level": 400,
+            "rgb": [
+                248,
+                113,
+                113
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 7.59
+        },
+        {
+            "id": "red-900",
+            "name": "Rouge foncé",
+            "category": "red",
+            "level": 900,
+            "rgb": [
+                127,
+                29,
+                29
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 10.02
+        },
+        {
+            "id": "orange-100",
+            "name": "Orange très clair",
+            "category": "orange",
+            "level": 100,
+            "rgb": [
+                255,
+                237,
+                213
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 18.33
+        },
+        {
+            "id": "orange-200",
+            "name": "Orange clair",
+            "category": "orange",
+            "level": 200,
+            "rgb": [
+                254,
+                215,
+                170
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 15.51
+        },
+        {
+            "id": "orange-300",
+            "name": "Orange doux",
+            "category": "orange",
+            "level": 300,
+            "rgb": [
+                253,
+                186,
+                116
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 12.45
+        },
+        {
+            "id": "orange-400",
+            "name": "Orange moyen",
+            "category": "orange",
+            "level": 400,
+            "rgb": [
+                251,
+                146,
+                60
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 9.28
+        },
+        {
+            "id": "orange-900",
+            "name": "Orange foncé",
+            "category": "orange",
+            "level": 900,
+            "rgb": [
+                124,
+                45,
+                18
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 9.37
+        },
+        {
+            "id": "yellow-100",
+            "name": "Jaune très clair",
+            "category": "yellow",
+            "level": 100,
+            "rgb": [
+                254,
+                249,
+                195
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 19.55
+        },
+        {
+            "id": "yellow-200",
+            "name": "Jaune clair",
+            "category": "yellow",
+            "level": 200,
+            "rgb": [
+                254,
+                240,
+                138
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 18.05
+        },
+        {
+            "id": "yellow-300",
+            "name": "Jaune doux",
+            "category": "yellow",
+            "level": 300,
+            "rgb": [
+                253,
+                224,
+                71
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 15.93
+        },
+        {
+            "id": "yellow-400",
+            "name": "Jaune moyen",
+            "category": "yellow",
+            "level": 400,
+            "rgb": [
+                250,
+                204,
+                21
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 13.71
+        },
+        {
+            "id": "yellow-900",
+            "name": "Jaune foncé",
+            "category": "yellow",
+            "level": 900,
+            "rgb": [
+                113,
+                63,
+                18
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 8.67
+        },
+        {
+            "id": "green-100",
+            "name": "Vert très clair",
+            "category": "green",
+            "level": 100,
+            "rgb": [
+                220,
+                252,
+                231
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 19.12
+        },
+        {
+            "id": "green-200",
+            "name": "Vert clair",
+            "category": "green",
+            "level": 200,
+            "rgb": [
+                187,
+                247,
+                208
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 17.33
+        },
+        {
+            "id": "green-300",
+            "name": "Vert doux",
+            "category": "green",
+            "level": 300,
+            "rgb": [
+                134,
+                239,
+                172
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 14.96
+        },
+        {
+            "id": "green-400",
+            "name": "Vert moyen",
+            "category": "green",
+            "level": 400,
+            "rgb": [
+                74,
+                222,
+                128
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 12.05
+        },
+        {
+            "id": "green-900",
+            "name": "Vert foncé",
+            "category": "green",
+            "level": 900,
+            "rgb": [
+                20,
+                83,
+                45
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 9.11
+        },
+        {
+            "id": "blue-100",
+            "name": "Bleu très clair",
+            "category": "blue",
+            "level": 100,
+            "rgb": [
+                219,
+                234,
+                254
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 17.21
+        },
+        {
+            "id": "blue-200",
+            "name": "Bleu clair",
+            "category": "blue",
+            "level": 200,
+            "rgb": [
+                191,
+                219,
+                254
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 14.78
+        },
+        {
+            "id": "blue-300",
+            "name": "Bleu doux",
+            "category": "blue",
+            "level": 300,
+            "rgb": [
+                147,
+                197,
+                253
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 11.65
+        },
+        {
+            "id": "blue-400",
+            "name": "Bleu moyen",
+            "category": "blue",
+            "level": 400,
+            "rgb": [
+                96,
+                165,
+                250
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 8.26
+        },
+        {
+            "id": "blue-900",
+            "name": "Bleu foncé",
+            "category": "blue",
+            "level": 900,
+            "rgb": [
+                30,
+                58,
+                138
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 10.36
+        },
+        {
+            "id": "purple-100",
+            "name": "Violet très clair",
+            "category": "purple",
+            "level": 100,
+            "rgb": [
+                243,
+                232,
+                255
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 17.8
+        },
+        {
+            "id": "purple-200",
+            "name": "Violet clair",
+            "category": "purple",
+            "level": 200,
+            "rgb": [
+                233,
+                213,
+                255
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 15.43
+        },
+        {
+            "id": "purple-300",
+            "name": "Violet doux",
+            "category": "purple",
+            "level": 300,
+            "rgb": [
+                216,
+                180,
+                254
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 11.88
+        },
+        {
+            "id": "purple-400",
+            "name": "Violet moyen",
+            "category": "purple",
+            "level": 400,
+            "rgb": [
+                192,
+                132,
+                252
+            ],
+            "opacity": 1,
+            "textColor": "#000000",
+            "contrastRatio": 7.95
+        },
+        {
+            "id": "purple-900",
+            "name": "Violet foncé",
+            "category": "purple",
+            "level": 900,
+            "rgb": [
+                88,
+                28,
+                135
+            ],
+            "opacity": 1,
+            "textColor": "#FFFFFF",
+            "contrastRatio": 10.88
+        }
+    ]
+}

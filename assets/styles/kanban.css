@@ -2,6 +2,23 @@
     --board-card-width: 250px;
     --board-card-height: fit-content;
 }
+.card-form{
+    all:unset;
+    padding: 10px;
+}
+.task-items-list-wrapper{
+    padding: 0 ;
+}
+.task-list-title-wrapper{
+    padding: 2px;
+}
+.task-list-wrapper{
+    padding: 5px;
+}
+.task-list-details{
+    padding: 10px;
+}
+/* En-tête du tableau */
 .kanban-board-header {
     display: flex;
     align-items: center;
@@ -11,6 +28,7 @@
     padding: 5px;
 }
 
+/* Grille des tableaux */
 .boards-grid {
     display: grid;
     grid-template-columns: repeat(
@@ -23,24 +41,30 @@
     height: 100vh;
     padding: 20px;
 }
+
+/* Cartes des tableaux */
 .board-card.card {
     width: 100%;
     max-width: 300px;
     height: fit-content;
-    transition: hover 3s;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     padding: 0;
     text-decoration: none;
 }
+
 .board-card details {
     border: none;
     box-shadow: none;
 }
-.board-card details:hover {
-    background: var(--surface-2);
-}
+
+.board-card details:hover,
 .board-card details:open {
     background: var(--surface-2);
 }
+
 .board-title {
     font-weight: 600;
     font-size: 0.9rem;
@@ -49,22 +73,29 @@
     color: var(--color-primary);
     text-transform: capitalize;
 }
+
 .board-description {
     font-size: 0.8rem;
     font-style: italic;
 }
+
 .board-created-by {
     font-size: 0.7rem;
 }
+
 .board-card:hover {
-    border: 2px solid var(--color-primary);
-    opacity: 0.8;
+    border-color: var(--color-primary);
+    opacity: 0.9;
     cursor: pointer;
 }
+
+/* Image du tableau */
 .board-card-img-wrapper {
     height: 80px;
     width: 100%;
 }
+
+/* Page du tableau */
 .board-page {
     display: flex;
     flex-direction: column;
@@ -72,6 +103,8 @@
     padding: 5px;
     flex-wrap: wrap;
 }
+
+/* Colonnes Kanban */
 .kanban-columns {
     display: grid;
     grid-auto-flow: column;
@@ -81,7 +114,7 @@
     overflow-x: auto;
     padding: 5px;
 }
-/* colonne */
+
 .grid-column {
     display: flex;
     flex-direction: column;
@@ -91,16 +124,19 @@
     padding: 10px;
     overflow-y: auto;
     background: var(--surface-3);
-    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
     cursor: grab;
     height: fit-content;
 }
+
 .grid-column .cards-container {
     all: unset;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
+
+/* Boutons d'ajout */
 .btn.btnAddCard,
 .btn.btnAddColumn {
     background: none;
@@ -108,14 +144,12 @@
     box-shadow: none;
 }
 
-.btn.btnAddColumn:hover {
-    background: var(--color-primary);
-}
+.btn.btnAddColumn:hover,
 .btn.btnAddCard:hover {
     background: var(--color-primary);
 }
 
-/* container cartes */
+/* Conteneur des cartes */
 .cards-container {
     display: flex;
     flex-direction: column;
@@ -124,7 +158,7 @@
     padding: 5px 0;
 }
 
-/* carte */
+/* Cartes Kanban */
 .column-card {
     display: flex;
     flex-direction: column;
@@ -133,34 +167,86 @@
     border: 1px solid var(--border-color);
     background: var(--surface-1);
     border-radius: 10px;
-    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.15);
-    transition: transform 0.2s ease-in-out;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
     cursor: grab;
     padding: 5px;
+    box-sizing: border-box;
 }
 
 .column-card:hover {
-    border: 2px solid blue;
-    transform: translateY(2%);
-}
-.column-card:hover .open-card-btn
- {
-    visibility: visible;
-}
-.column-card:hover .card-is-completed{
-    display:block;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-.card-body{display:flex;flex-direction: row;}
-.card-is-completed{
-    border:2px solid var(--color-primary);
+/* Boutons des cartes */
+.column-card .open-card-btn,
+.column-card .card-to-archive-btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+        color:var(--color-primary);      
+}
+
+.column-card .open-card-btn {
+    margin-left: auto;
+}
+
+.column-card .card-to-archive-btn {
+    cursor: pointer;
+}
+
+.column-card:hover .open-card-btn,
+.column-card:hover .card-to-archive-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Checkbox de validation */
+.column-card .card-is-completed {
+    border: 2px solid var(--color-primary);
     border-radius: 99%;
     margin-right: 5px;
-    display:none;
-    transition: all ease 0.3s;
-    cursor:pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+    cursor: pointer;
 }
-/* inputs */
+
+.column-card:hover .card-is-completed {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Corps de la carte */
+.card-body {
+    display: flex;
+    flex-direction: row;
+}
+
+/* En-tête de la carte */
+.kanban-card-header {
+    display: flex;
+    width: 100%;
+    padding: 5px;
+}
+
+/* Inputs */
 .card-title-input,
 .column-title-input {
     padding: 5px;
@@ -172,11 +258,13 @@
     background: transparent;
     font-size: 0.8rem;
 }
+
 .card-title-input:focus,
-.column-title-input:focus{
-border:1px solid var(--color-primary);
-    background:var(--surface-1);
+.column-title-input:focus {
+    border: 1px solid var(--color-primary);
+    background: var(--surface-1);
 }
+
 .column-title-input {
     background: transparent;
     font-weight: 900;
@@ -187,18 +275,9 @@ border:1px solid var(--color-primary);
     color: var(--text-color);
 }
 
-/* animation focus */
+/* Animation de mise en évidence */
 .kanban-focus {
     animation: kanbanFocus 0.8s ease-out;
-}
-.kanban-card-header {
-    display: flex;
-    width: 100%;
-}
-.open-card-btn {
-    visibility: hidden;
-    margin-left: auto;
-    /* transition: ease 0.3s; */
 }
 
 @keyframes kanbanFocus {
@@ -206,15 +285,19 @@ border:1px solid var(--color-primary);
         box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.6);
         transform: scale(1);
     }
+
     50% {
         box-shadow: 0 0 12px 4px rgba(0, 123, 255, 0.35);
         transform: scale(1.01);
     }
+
     100% {
         box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
         transform: scale(1);
     }
 }
+
+/* Responsive */
 @media screen and (max-width: 768px) {
     .kanban-columns {
         grid-auto-flow: row;
@@ -226,7 +309,6 @@ border:1px solid var(--color-primary);
 
     .grid-column {
         width: 100%;
-        min-width: 0;
-        max-width: none;
+        min-width: 0;        
     }
 }

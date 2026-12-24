@@ -20,6 +20,8 @@
 @import "./checkbox.css";
 @import "./dropzone.css";
 @import "./card.css";
+@import "./task.css";
+@import "./progress.css";
 
 * {
     margin: 0;

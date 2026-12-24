@@ -17,3 +17,13 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> node / vite ###
+/node_modules/
+/public/build/
+/.vite/
+###< node / vite ###
+
+/node_modules/
+/public/build/
+/.vite/

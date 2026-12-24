@@ -1,3 +1,4 @@
+
 /* ==========================================================
    BOUTONS GLOBAUX
    ========================================================== */
@@ -14,9 +15,12 @@
     box-sizing: border-box;
 }
 
-/* Style de base */
+/* ==========================================================
+   STYLE DE BASE
+   ========================================================== */
 
-button,.btn {
+button,
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -44,6 +48,7 @@ button,.btn {
         color var(--btn-transition),
         border-color var(--btn-transition),
         box-shadow var(--btn-transition);
+    box-sizing: border-box;
 }
 
 /* Liens contenus dans les boutons */
@@ -62,15 +67,16 @@ button i,
     flex-shrink: 0;
     margin: 0;
 }
-.action-btn {
-    border: none;
+
+button i + span,
+.btn i + span {
+    display: inline-flex;
+    align-items: center;
 }
 
 /* ==========================================================
    TAILLES DES BOUTONS
    ========================================================== */
-
-/* Extra small */
 
 .btn-xs {
     min-height: var(--btn-height-xs);
@@ -79,8 +85,6 @@ button i,
     font-size: var(--btn-font-xs);
 }
 
-/* Small */
-
 .btn-sm {
     min-height: var(--btn-height-sm);
     padding: var(--btn-padding-sm);
@@ -88,16 +92,12 @@ button i,
     font-size: var(--btn-font-sm);
 }
 
-/* Medium */
-
 .btn-md {
     min-height: var(--btn-height-md);
     padding: var(--btn-padding-md);
     gap: var(--btn-gap-md);
     font-size: var(--btn-font-md);
 }
-
-/* Large */
 
 .btn-lg {
     min-height: var(--btn-height-lg);
@@ -162,6 +162,105 @@ button.danger:not(.action-btn):hover,
 }
 
 /* ==========================================================
+   BOUTON SUCCESS
+   ========================================================== */
+
+.btn-success:not(.action-btn) {
+    background: var(--color-success);
+    color: var(--text-inverse);
+    border-color: var(--color-success);
+}
+
+.btn-success:not(.action-btn):hover {
+    background: color-mix(in srgb, var(--color-success) 85%, black);
+    color: var(--text-inverse);
+}
+
+/* ==========================================================
+   BOUTON WARNING
+   ========================================================== */
+
+.btn-warning:not(.action-btn) {
+    background: var(--color-warning);
+    color: var(--text-inverse);
+    border-color: var(--color-warning);
+}
+
+.btn-warning:not(.action-btn):hover {
+    background: color-mix(in srgb, var(--color-warning) 85%, black);
+    color: var(--text-inverse);
+}
+
+/* ==========================================================
+   BOUTON INFO
+   ========================================================== */
+
+.btn-info:not(.action-btn) {
+    background: var(--color-info);
+    color: var(--text-inverse);
+    border-color: var(--color-info);
+}
+
+.btn-info:not(.action-btn):hover {
+    background: color-mix(in srgb, var(--color-info) 85%, black);
+    color: var(--text-inverse);
+}
+
+/* ==========================================================
+   BOUTONS OUTLINE
+   ========================================================== */
+
+.btn-outline {
+    background: transparent;
+    color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+
+/* ==========================================================
+   BOUTONS ICONES
+   ========================================================== */
+
+.btn-icon {
+    width: var(--btn-height-md);
+    min-width: var(--btn-height-md);
+    height: var(--btn-height-md);
+    padding: 0;
+}
+
+.btn-icon.btn-xs {
+    width: var(--btn-height-xs);
+    min-width: var(--btn-height-xs);
+    height: var(--btn-height-xs);
+}
+
+.btn-icon.btn-sm {
+    width: var(--btn-height-sm);
+    min-width: var(--btn-height-sm);
+    height: var(--btn-height-sm);
+}
+
+.btn-icon.btn-lg {
+    width: var(--btn-height-lg);
+    min-width: var(--btn-height-lg);
+    height: var(--btn-height-lg);
+}
+
+/* ==========================================================
+   BOUTONS PLEINE LARGEUR
+   ========================================================== */
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* ==========================================================
    FOCUS ACCESSIBLE
    ========================================================== */
 
@@ -179,9 +278,8 @@ button:not(.action-btn, .nav-toggle):focus-visible,
 
 button[type="submit"]:not(.action-btn) {
     min-height: var(--btn-height-md);
-    margin: 10px auto !important;
+    /* margin: 10px auto !important; */
 }
-
 
 /* ==========================================================
    LIEN DE CONTACT
@@ -233,6 +331,34 @@ button[type="submit"]:not(.action-btn) {
         border-color var(--btn-transition);
 }
 
+.action-btn.btn-xs {
+    min-height: var(--btn-height-xs);
+    padding: var(--btn-padding-xs);
+    gap: var(--btn-gap-xs);
+    font-size: var(--btn-font-xs);
+}
+
+.action-btn.btn-sm {
+    min-height: var(--btn-height-sm);
+    padding: var(--btn-padding-sm);
+    gap: var(--btn-gap-sm);
+    font-size: var(--btn-font-sm);
+}
+
+.action-btn.btn-md {
+    min-height: var(--btn-height-md);
+    padding: var(--btn-padding-md);
+    gap: var(--btn-gap-md);
+    font-size: var(--btn-font-md);
+}
+
+.action-btn.btn-lg {
+    min-height: var(--btn-height-lg);
+    padding: var(--btn-padding-lg);
+    gap: var(--btn-gap-lg);
+    font-size: var(--btn-font-lg);
+}
+
 a.action-btn {
     text-decoration: none;
 }
@@ -251,20 +377,21 @@ a.action-btn {
 }
 
 /* ==========================================================
-   BOUTONS DÉSACTIVÉS
+   BOUTONS DESACTIVES
    ========================================================== */
 
 button:disabled,
 .btn:disabled,
 .action-btn:disabled,
-.btn[aria-disabled="true"] {
+.btn[aria-disabled="true"],
+.action-btn[aria-disabled="true"] {
     opacity: 0.6;
     cursor: not-allowed;
     pointer-events: none;
 }
 
 /* ==========================================================
-   TEXTE MASQUÉ ACCESSIBLE
+   TEXTE MASQUE ACCESSIBLE
    ========================================================== */
 
 .visually-hidden {

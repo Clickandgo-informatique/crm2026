@@ -1,6 +1,6 @@
 FROM php:8.4-fpm
 
-# Installer les dépendances système nécessaires à Symfony et aux extensions PHP
+# Dépendances système
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
@@ -8,7 +8,6 @@ RUN apt-get update && apt-get install -y \
     libicu-dev \
     libpq-dev \
     libzip-dev \
-    postgresql-client \
     libgd-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
@@ -18,26 +17,28 @@ RUN apt-get update && apt-get install -y \
         --with-freetype \
         --with-jpeg \
         --with-webp \
-    && docker-php-ext-install \
+    && docker-php-ext-install -j"$(nproc)" \
         intl \
-        pdo \
         pdo_pgsql \
         zip \
         gd \
     && rm -rf /var/lib/apt/lists/*
 
-# Installer Redis via PECL
+# Extension Redis
 RUN pecl install redis \
     && docker-php-ext-enable redis
 
-# Installer Xdebug (dev uniquement)
-RUN pecl install xdebug \
-    && docker-php-ext-enable xdebug
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Installer Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+# Répertoire de travail
+WORKDIR /var/www/html
 
-# Copier l'entrypoint
+# Préparation des répertoires
+RUN mkdir -p var public/uploads \
+    && chown -R www-data:www-data var public/uploads
+
+# Configuration de l'entrypoint
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
