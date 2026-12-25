@@ -1,50 +1,81 @@
 export class ModalManager {
-    // Conteneur permanent dans lequel le HTML de la modale est injecté.
-    private container: HTMLElement;
-
-    constructor() {
-        this.container = document.createElement("div");
-        this.container.className = "modal-container";
-
-        document.body.appendChild(this.container);
-    }
+    private containers: HTMLElement[] = [];
 
     /**
-     * Ouvre une modale à partir du HTML fourni par le serveur.
+     * Ouvre une nouvelle modale à partir du HTML fourni par le serveur.
      */
     public open(content: string): HTMLElement | null {
-        this.setContent(content);
+        const container = document.createElement("div");
+        container.className = "modal-container";
 
-        return this.container.querySelector<HTMLElement>(".modal-content");
+        document.body.appendChild(container);
+        this.containers.push(container);
+
+        return this.setContent(content, container);
     }
 
     /**
-     * Remplace le contenu HTML de la modale.
+     * Remplace le contenu de la dernière modale ouverte.
      */
-    public setContent(content: string): HTMLElement | null {
-        this.container.innerHTML = content;
+    public setContent(
+        content: string,
+        container: HTMLElement | null = this.getCurrentContainer(),
+    ): HTMLElement | null {
+        if (!container) {
+            return null;
+        }
 
-        this.bindEvents();
+        container.innerHTML = content;
 
-        return this.container.querySelector<HTMLElement>(".modal-content");
+        const overlay = container.querySelector<HTMLElement>(
+            "[data-modal-overlay]",
+        );
+
+        if (overlay) {
+            overlay.style.zIndex = String(
+                1000 + this.containers.length,
+            );
+        }
+
+        this.bindEvents(container);
+
+        return container.querySelector<HTMLElement>(".modal-content");
     }
 
     /**
-     * Ferme la modale actuellement affichée.
+     * Ferme la dernière modale ouverte.
      */
     public close(): void {
+        const container = this.containers.pop();
+
+        if (!container) {
+            return;
+        }
+
+        container.remove();
+
         document.removeEventListener("keydown", this.onKeyDown);
-        this.container.innerHTML = "";
+
+        if (this.containers.length > 0) {
+            document.addEventListener("keydown", this.onKeyDown);
+        }
+    }
+
+    /**
+     * Récupère le conteneur de la dernière modale ouverte.
+     */
+    private getCurrentContainer(): HTMLElement | null {
+        return this.containers[this.containers.length - 1] ?? null;
     }
 
     /**
      * Configure les événements liés à la fermeture de la modale.
      */
-    private bindEvents(): void {
+    private bindEvents(container: HTMLElement): void {
         const closeButton =
-            this.container.querySelector<HTMLElement>("[data-modal-close]");
+            container.querySelector<HTMLElement>("[data-modal-close]");
 
-        const overlay = this.container.querySelector<HTMLElement>(
+        const overlay = container.querySelector<HTMLElement>(
             "[data-modal-overlay]",
         );
 
@@ -63,7 +94,7 @@ export class ModalManager {
     }
 
     /**
-     * Gère les touches du clavier lorsque la modale est ouverte.
+     * Gère les touches du clavier lorsque les modales sont ouvertes.
      */
     private onKeyDown = (event: KeyboardEvent): void => {
         if (event.key === "Escape") {

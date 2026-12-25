@@ -1,0 +1,28 @@
+<form
+    method="POST"
+    id="kanban_cards_labels_form"
+    data-ajax-form="true"
+>
+
+    <div class="modal-body">
+
+        {% include "partials/_colors_grid.html.twig" %}
+
+        {# Champ du nom de l'étiquette #}
+        {# Autres champs éventuels #}
+
+    </div>
+
+    <div class="form-actions">
+        <button type="button" class="btn btn-md btn-cancel" data-modal-close>
+            <i class="fa-solid fa-xmark"></i>
+            Annuler
+        </button>
+
+        <button type="submit" class="btn-submit btn btn-md">
+            <i class="fa-solid fa-save"></i>
+            Enregistrer
+        </button>
+    </div>
+
+</form>

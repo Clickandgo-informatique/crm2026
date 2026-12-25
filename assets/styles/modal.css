@@ -5,7 +5,6 @@
 .app-modal.is-open {
     display: block;
 }
-
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -14,14 +13,14 @@
     justify-content: center;
     align-items: center;
     padding: 10px;
-    z-index: 1000;
+    z-index: var(--modal-z-index, 1000);
 }
 
 .modal-body {
     display: flex;
     flex-direction: column;
     width: 100%;
-    min-width: 0;   
+    min-width: 0;
 }
 
 .modal-content {

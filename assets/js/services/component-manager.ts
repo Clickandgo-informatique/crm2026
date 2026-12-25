@@ -30,4 +30,16 @@ export class ComponentManager {
             component.destroy?.();
         }
     }
+    public async initializeComponent(
+        name: string,
+        container: ParentNode = document,
+    ): Promise<void> {
+        const component = this.components.get(name);
+
+        if (!component) {
+            throw new Error(`Le composant "${name}" n'est pas enregistré.`);
+        }
+
+        await component.initialize(container);
+    }
 }

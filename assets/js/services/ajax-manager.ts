@@ -1,15 +1,21 @@
-import type { ManagedComponent } from "./component-manager";
+import type { ComponentManager, ManagedComponent } from "./component-manager";
 import { ModalManager } from "./modal-manager";
 import { FlashManager } from "./flash-manager";
 
 export class AjaxManager implements ManagedComponent {
     private readonly modalManager: ModalManager;
     private readonly flashManager: FlashManager;
+    private readonly componentManager: ComponentManager;
     private container: ParentNode = document;
 
-    constructor(modalManager: ModalManager, flashManager: FlashManager) {
+    constructor(
+        modalManager: ModalManager,
+        flashManager: FlashManager,
+        componentManager: ComponentManager,
+    ) {
         this.modalManager = modalManager;
         this.flashManager = flashManager;
+        this.componentManager = componentManager;
     }
 
     public initialize(container: ParentNode = document): void {
@@ -53,8 +59,14 @@ export class AjaxManager implements ManagedComponent {
             }
 
             const html = await response.text();
+            const modalContent = this.modalManager.open(html);
 
-            this.modalManager.open(html);
+            if (modalContent) {
+                await this.componentManager.initializeComponent(
+                    "colorGrid",
+                    modalContent,
+                );
+            }
         } catch (error) {
             console.error(error);
             this.flashManager.error("Impossible de charger le formulaire.");

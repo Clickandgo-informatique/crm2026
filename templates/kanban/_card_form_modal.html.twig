@@ -25,6 +25,14 @@
                 <button type="button" class="add-task-list-btn btn btn-sm">
                     + Créer check-list
                 </button>
+                <a 
+                href="{{ path('app_kanban_cards_labels_create') }}" 
+                data-ajax-modal="true"
+                class="btn btn-sm open-labels-create-btn"                
+                >
+                 + Etiquettes
+                 </a>
+              
             </div>
 
             {{ form_row(form.title) }}
